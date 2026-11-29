@@ -1009,6 +1009,7 @@
   /* ---------- MOCHILA COMPLETA (EXATO bagandinfo.swf) ---------- */
   function showBagModal() {
     let bagTab = 'equip';
+    let wardrobeCat = 'head';
     let selectedBagKey = null;
 
     openModal('🎒 Mochila & Informações do Personagem (DDTank v2.3)', null, () => {
@@ -1166,12 +1167,16 @@
               </div>
               <div class="paperdoll-top">
                 <div class="eq-col">
-                  ${slotHtml('Chapéu', null, 0, '')}
-                  ${slotHtml('Óculos', null, 0, '')}
-                  ${slotHtml('Cabelo', null, 0, '')}
-                  ${slotHtml('Rosto', null, 0, '')}
-                  ${slotHtml('Roupa', null, 0, '')}
-                  ${slotHtml('Olhos', null, 0, '')}
+                  ${(() => {
+                    const mod = window.DDT_AVATAR ? window.DDT_AVATAR.ensureModularLook(state) : null;
+                    const modSlot = (label, cat) => {
+                      const url = mod && window.DDT_AVATAR ? window.DDT_AVATAR.getIconUrl(mod.gender, cat, mod[cat]) : null;
+                      return `<div class="eq-slot ${url ? 'filled' : ''}" data-wjump="${cat}" title="Clique para trocar ${label} no Vestiário">
+                        ${url ? `<img src="${url}" alt="${label}">` : `<span>${label}</span>`}
+                      </div>`;
+                    };
+                    return modSlot('Chapéu','head') + modSlot('Óculos','glass') + modSlot('Cabelo','hair') + modSlot('Rosto','face') + modSlot('Roupa','cloth') + modSlot('Efeito','eff');
+                  })()}
                   ${slotHtml('Terno', ACC_BY_ID[eqAcc.suit]?.sprite, 0, 'suit')}
                   ${slotHtml('Asas', ACC_BY_ID[eqAcc.wing]?.sprite, 0, 'wing')}
                 </div>
@@ -1215,13 +1220,15 @@
 
             <!-- RIGHT: INVENTORY 7x5 GRID + TABS -->
             <div class="smith-box" style="display:flex;flex-direction:column;">
-              <div style="display:flex;gap:5px;margin-bottom:8px;">
+              <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;">
                 <button class="${bagTab === 'equip' ? 'btn-primary' : 'ddt-sm-btn'}" data-btab="equip">⚔️ Equipamentos</button>
                 <button class="${bagTab === 'items' ? 'btn-primary' : 'ddt-sm-btn'}" data-btab="items">💎 Itens</button>
                 <button class="${bagTab === 'accshop' ? 'btn-primary' : 'ddt-sm-btn'}" data-btab="accshop">🪽 Acessórios</button>
+                <button class="${bagTab === 'wardrobe' ? 'btn-primary' : 'ddt-sm-btn'}" data-btab="wardrobe">🎭 Vestiário</button>
               </div>
-              <div class="bag-grid-49">${gridHtml.join('')}</div>
-              <div class="bag-inspector">${inspectorHtml}</div>
+              ${bagTab === 'wardrobe' && window.DDT_AVATAR
+                ? window.DDT_AVATAR.renderWardrobeHtml(window.DDT_AVATAR.ensureModularLook(state), wardrobeCat)
+                : `<div class="bag-grid-49">${gridHtml.join('')}</div><div class="bag-inspector">${inspectorHtml}</div>`}
             </div>
           </div>`;
 
@@ -1248,15 +1255,36 @@
             hctx.strokeStyle = '#38bdf8'; hctx.lineWidth = 4;
             hctx.beginPath(); hctx.arc(73, 84, 48, 0, Math.PI * 2); hctx.stroke();
           }
-          // Real official 3-frame DDTank v2.3 Avatar (show.png)
+          // Real official multi-layer modular DDTank v2.3 Avatar (assets/full_pack/equip/)
           const avImg = getImg(lk.avatarId || 'avatar_3');
-          const drawAv = () => {
-            if (!avImg || !avImg.naturalWidth) return;
-            const fw = avImg.naturalWidth / 3, fh = avImg.naturalHeight;
-            hctx.drawImage(avImg, 0, 0, fw, fh, 26, 28, 94, 118);
+          const modLook = window.DDT_AVATAR ? window.DDT_AVATAR.ensureModularLook(state) : null;
+          const redrawHero = () => {
+            if (!document.body.contains(hc)) return;
+            hctx.clearRect(0, 0, 146, 158);
+            if (eqAcc.wing) {
+              hctx.fillStyle = eqAcc.wing === 'wing_demon' ? 'rgba(147,51,234,0.65)' : 'rgba(253,224,71,0.75)';
+              hctx.beginPath();
+              hctx.ellipse(42, 74, 28, 13, -0.45, 0, Math.PI * 2);
+              hctx.ellipse(104, 74, 28, 13, 0.45, 0, Math.PI * 2);
+              hctx.fill();
+            }
+            if (ps.eq.level >= 10) {
+              const aIm = getImg(ps.eq.level >= 12 ? 'aura_12' : 'aura_10');
+              if (aIm && aIm.complete) hctx.drawImage(aIm, 13, 24, 120, 120);
+            } else if (ps.eq.level >= 7) {
+              hctx.strokeStyle = '#38bdf8'; hctx.lineWidth = 4;
+              hctx.beginPath(); hctx.arc(73, 84, 48, 0, Math.PI * 2); hctx.stroke();
+            }
+            if (window.DDT_AVATAR && modLook) {
+              window.DDT_AVATAR.drawModular(hctx, modLook, 22, 24, 102, 124, 0, 1, avImg, redrawHero);
+            } else if (avImg && avImg.complete && avImg.naturalWidth) {
+              const fw = avImg.naturalWidth / 3, fh = avImg.naturalHeight;
+              hctx.drawImage(avImg, 0, 0, fw, fh, 26, 28, 94, 118);
+            }
+            const wi2 = getImg(ps.ws.base.sprite);
+            if (wi2 && wi2.complete) hctx.drawImage(wi2, 84, 76, 50, 50);
           };
-          if (avImg && avImg.complete) drawAv();
-          else if (avImg) avImg.onload = drawAv;
+          redrawHero();
           // Weapon in hand
           const wi = getImg(ps.ws.base.sprite);
           if (wi && wi.complete) hctx.drawImage(wi, 84, 76, 50, 50);
@@ -1271,6 +1299,35 @@
         modalBody.querySelectorAll('[data-btab]').forEach(b => b.addEventListener('click', () => {
           bagTab = b.dataset.btab; selectedBagKey = null; SFX.click(); renderBag();
         }));
+        modalBody.querySelectorAll('[data-wjump]').forEach(el => el.addEventListener('click', () => {
+          wardrobeCat = el.dataset.wjump; bagTab = 'wardrobe'; SFX.click(); renderBag();
+        }));
+        modalBody.querySelectorAll('[data-wgender]').forEach(b => b.addEventListener('click', () => {
+          if (!window.DDT_AVATAR) return;
+          state.look.modular = window.DDT_AVATAR.defaultLook(b.dataset.wgender);
+          state.look.gender = b.dataset.wgender;
+          SFX.forgeOk(); saveState(); renderBag();
+        }));
+        modalBody.querySelectorAll('[data-wcat]').forEach(b => b.addEventListener('click', () => {
+          wardrobeCat = b.dataset.wcat; SFX.click(); renderBag();
+        }));
+        modalBody.querySelectorAll('[data-witem]').forEach(el => el.addEventListener('click', () => {
+          if (!window.DDT_AVATAR) return;
+          const m = window.DDT_AVATAR.ensureModularLook(state);
+          m[wardrobeCat] = el.dataset.witem;
+          SFX.click(); saveState(); renderBag();
+        }));
+        document.getElementById('btn-wardrobe-random')?.addEventListener('click', () => {
+          if (!window.DDT_AVATAR) return;
+          const m = window.DDT_AVATAR.ensureModularLook(state);
+          const c = window.DDT_AVATAR.EQUIP_CATALOG[m.gender];
+          const pick = arr => arr[Math.floor(Math.random() * arr.length)] || 'default';
+          m.cloth = pick(c.cloth); m.face = pick(c.face); m.hair = pick(c.hair);
+          m.head = Math.random() < 0.85 ? pick(c.head) : 'none';
+          m.glass = Math.random() < 0.45 ? pick(c.glass) : 'none';
+          m.eff = Math.random() < 0.35 ? pick(c.eff) : 'none';
+          SFX.forgeOk(); saveState(); renderBag();
+        });
         modalBody.querySelectorAll('[data-bkey]').forEach(el => el.addEventListener('click', () => {
           selectedBagKey = el.dataset.bkey; SFX.click(); renderBag();
         }));
@@ -1396,6 +1453,7 @@
                 <button class="${useGod ? 'btn-green' : 'ddt-sm-btn'}" id="btn-god">🛡 Símbolo Deuses (${state.materials.godSymbol || 0})</button>
               </div>
               <div class="rate-pill">Taxa de Sucesso: ${inst.level >= 12 ? 'MÁXIMO (+12)' : rate + '%'}</div>
+              <div class="forge-progress-wrap" id="forge-progress-wrap" style="display:none;"><div class="forge-progress-fill" id="forge-progress-fill"></div><span id="forge-progress-txt">🔨 Forjando...</span></div>
               <button class="btn-primary" id="btn-do-forge" ${inst.level >= 12 ? 'disabled' : ''} style="width:100%;padding:10px;font-size:14px;">🔥 FORTALECER (${goldCost} Ouro)</button>
             </div>
           </div>`;
@@ -1405,10 +1463,25 @@
           document.getElementById('btn-am15').addEventListener('click', () => { useAmulet = useAmulet === 'amulet15' ? 'none' : 'amulet15'; renderStr(); });
           document.getElementById('btn-am25').addEventListener('click', () => { useAmulet = useAmulet === 'amulet25' ? 'none' : 'amulet25'; renderStr(); });
           document.getElementById('btn-god').addEventListener('click', () => { useGod = !useGod; renderStr(); });
+          let forgingNow = false;
           document.getElementById('btn-do-forge').addEventListener('click', () => {
-            if (inst.level >= 12) return;
+            if (forgingNow || inst.level >= 12) return;
             if ((state.materials[selStone] || 0) < effQty) return toast(`❌ Precisa de ${effQty}x Pedra desse nível!`);
             if (state.gold < goldCost) return toast('❌ Ouro insuficiente!');
+            forgingNow = true;
+            const btnF = document.getElementById('btn-do-forge');
+            const pWrap = document.getElementById('forge-progress-wrap');
+            const pFill = document.getElementById('forge-progress-fill');
+            const fSlot = modalBody.querySelector('.forge-slot');
+            if (btnF) { btnF.disabled = true; btnF.textContent = '🔨 Batendo na Bigorna...'; }
+            if (fSlot) fSlot.classList.add('forging');
+            if (pWrap && pFill) {
+              pWrap.style.display = 'block';
+              pFill.style.width = '0%';
+              requestAnimationFrame(() => { pFill.style.width = '100%'; });
+            }
+            SFX.click();
+            setTimeout(() => {
             state.gold -= goldCost; state.materials[selStone] -= effQty;
             if (useAmulet !== 'none' && (state.materials[useAmulet] || 0) > 0) state.materials[useAmulet]--;
             const prot = useGod && (state.materials.godSymbol || 0) > 0;
@@ -1434,7 +1507,8 @@
               if (inst.level >= 5 && !prot) { inst.level--; toast(`💥 Falhou! Nível caiu para +${inst.level}.`); }
               else toast(prot ? '🛡 Símbolo dos Deuses protegeu o nível!' : '💨 Fortalecimento falhou!');
             }
-            saveState(); renderStr();
+            saveState(); forgingNow = false; renderStr();
+            }, 680);
           });
         };
         renderStr();
@@ -1854,16 +1928,31 @@
   }
 
   function showChurchModal() {
-    openModal('⛪ Igreja — Bênção da Sorte', null, () => {
-      modalBody.innerHTML = `<div class="smith-box" style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;">
-        <p style="margin:0;font-size:13px;color:#fde68a;">Receba a Bênção permanente de <b>+35 Sorte</b> em combate (aumenta sua chance de Crítico e FC)!</p>
-        <button class="btn-primary" id="btn-bless" ${state.churchBlessing ? 'disabled' : ''}>
-          ${state.churchBlessing ? '✔ Bênção Ativa (+35 Sorte)' : '⛪ Ativar Bênção (1.000 Ouro)'}
-        </button>
+    openModal('⛪ Igreja — Salão de Casamento Oficial (DDTank v2.3)', null, () => {
+      modalBody.innerHTML = `<div class="church-hall-stage">
+        <canvas id="church-hall-canvas" width="520" height="210"></canvas>
+        <p style="margin:8px 0 6px;font-size:12.5px;color:#fde68a;text-align:center;">Trajes nupciais reais de <b>assets/full_pack/church/</b> • Receba a Bênção permanente de <b>+35 Sorte</b> em combate!</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-bless" ${state.churchBlessing ? 'disabled' : ''}>
+            ${state.churchBlessing ? '✔ Bênção Ativa (+35 Sorte)' : '⛪ Ativar Bênção (1.000 Ouro)'}
+          </button>
+          <button class="btn-green" id="btn-church-fireworks">🎆 Soltar Fogos da Cerimônia</button>
+        </div>
       </div>`;
+      if (window.DDT_AVATAR) {
+        const modLook = window.DDT_AVATAR.ensureModularLook(state);
+        window.DDT_AVATAR.startChurchCanvas(document.getElementById('church-hall-canvas'), modLook, state.nick);
+        document.getElementById('btn-church-fireworks')?.addEventListener('click', () => {
+          window.DDT_AVATAR.spawnChurchFirework();
+          setTimeout(() => window.DDT_AVATAR.spawnChurchFirework(), 180);
+          SFX.forgeOk();
+          pushChat(`<span class="chat-rare">[Igreja]</span> 🎆 ${state.nick} celebrou com fogos de artifício no Salão de Casamento!`);
+        });
+      }
       document.getElementById('btn-bless').addEventListener('click', () => {
         if (state.churchBlessing || state.gold < 1000) return toast('❌ Ouro insuficiente!');
         state.gold -= 1000; state.churchBlessing = true; SFX.victory(); saveState();
+        if (window.DDT_AVATAR) { window.DDT_AVATAR.spawnChurchFirework(); window.DDT_AVATAR.spawnChurchFirework(); }
         toast('⛪ Bênção ativada! +35 Sorte permanente!'); showChurchModal();
       });
     });
@@ -2681,12 +2770,15 @@
       }
     } else if (avatarKey) {
       const avImg = getImg(avatarKey);
-      if (avImg && avImg.complete && avImg.naturalWidth > 0) {
+      // Frame 2 = crouch/hurt when charging or recently hit; Frame 1 = blink every 3.5s; Frame 0 = idle
+      const fr = (u.hurtTimer > 0 || (u.isPlayer && battle.charging)) ? 2 : (Math.floor(battle.animClock * 2.4) % 7 === 0 ? 1 : 0);
+      const dw = u.size * 2.65, dh = u.size * 3.15;
+      if (window.DDT_AVATAR) {
+        const look = u.isPlayer ? window.DDT_AVATAR.ensureModularLook(state) : window.DDT_AVATAR.getBotLook(u.id === 'enemy_0' ? 0 : 1);
+        window.DDT_AVATAR.drawModular(ctx, look, -dw / 2, -dh + u.size * 1.05, dw, dh, fr, u.facing, avImg);
+      } else if (avImg && avImg.complete && avImg.naturalWidth > 0) {
         const fw = avImg.naturalWidth / 3, fh = avImg.naturalHeight;
-        // Frame 2 = crouch/hurt when charging or recently hit; Frame 1 = blink every 3.5s; Frame 0 = idle
-        const fr = (u.hurtTimer > 0 || (u.isPlayer && battle.charging)) ? 2 : (Math.floor(battle.animClock * 2.4) % 7 === 0 ? 1 : 0);
         ctx.save(); ctx.scale(u.facing, 1);
-        const dw = u.size * 2.65, dh = u.size * 3.15;
         ctx.drawImage(avImg, fr * fw, 0, fw, fh, -dw / 2, -dh + u.size * 1.05, dw, dh);
         ctx.restore();
       }
