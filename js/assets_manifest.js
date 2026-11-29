@@ -1,4 +1,3 @@
-// Manifesto oficial completo do DDTank v2.3 Brasil (Drive Parity Edition)
 window.DDT_ASSETS = {
   "w_boomerang": "assets/weapons/w_boomerang.png",
   "w_pike": "assets/weapons/w_pike.png",
