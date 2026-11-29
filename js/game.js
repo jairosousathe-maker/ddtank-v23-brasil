@@ -2090,7 +2090,7 @@
       turnTimeMax: config.turnTime || 15,
       turnTimeLeft: config.turnTime || 15,
       lastTickSec: 99,
-      units: [], projectiles: [], particles: [], shockwaves: [], expAnims: [], floatTexts: [],
+      units: [], projectiles: [], particles: [], shockwaves: [], expAnims: [], floatTexts: [], itemPopups: [], camX: 240, camY: 280, camZoom: 1.48, camManualUntil: 0, camManualX: 500, camManualY: 280, draggingMini: false,
       activeUnitId: null, phase: 'aim',
       charging: false, power: 0, powerDir: 1, lastPower: null, targetPin: null,
       selectedItems: [], powArmed: false,
@@ -2592,6 +2592,11 @@
       pt.life -= dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 260 * dt;
       if (pt.life <= 0) battle.particles.splice(i, 1);
     }
+    for (let i = (battle.itemPopups || []).length - 1; i >= 0; i--) {
+      const ip = battle.itemPopups[i];
+      ip.life -= dt; ip.y -= 28 * dt;
+      if (ip.life <= 0) battle.itemPopups.splice(i, 1);
+    }
     for (let i = battle.floatTexts.length - 1; i >= 0; i--) {
       const ft = battle.floatTexts[i];
       ft.life -= dt; ft.y += ft.vy * dt;
@@ -2738,13 +2743,43 @@
     if (!battle) return;
     const cw = canvas.width, ch = canvas.height;
     ctx.clearRect(0, 0, cw, ch);
-    const scale = Math.min(cw / WORLD_W, ch / WORLD_H);
-    const offX = (cw - WORLD_W * scale) / 2 + (battle.shake ? (Math.random() - 0.5) * battle.shake : 0);
-    const offY = (ch - WORLD_H * scale) / 2 + (battle.shake ? (Math.random() - 0.5) * battle.shake : 0);
 
+    // === REAL DDTANK v2.3 DYNAMIC CAMERA (follows projectile, zooms on impact/POW, minimap pan) ===
+    const baseScale = Math.max(cw / WORLD_W, ch / WORLD_H);
+    let tgtX = WORLD_W * 0.5, tgtY = WORLD_H * 0.52, tgtZoom = 1.42;
+    const nowMs = performance.now();
+    if (battle.camManualUntil > nowMs) {
+      tgtX = battle.camManualX; tgtY = battle.camManualY; tgtZoom = 1.38;
+    } else if (battle.projectiles.length > 0) {
+      const p0 = battle.projectiles[0];
+      tgtX = p0.x; tgtY = Math.max(120, Math.min(WORLD_H - 90, p0.y));
+      tgtZoom = p0.isPow ? 1.56 : 1.44;
+    } else if (battle.expAnims && battle.expAnims.length > 0) {
+      const ex = battle.expAnims[battle.expAnims.length - 1];
+      tgtX = ex.x; tgtY = ex.y; tgtZoom = 1.65;
+    } else {
+      const act = battle.units.find(u => u.id === battle.activeUnitId && u.alive) || battle.units.find(u => u.isPlayer && u.alive);
+      if (act) { tgtX = act.x; tgtY = act.y - 20; tgtZoom = battle.charging ? 1.52 : 1.44; }
+    }
+    battle.camX += (tgtX - battle.camX) * 0.11;
+    battle.camY += (tgtY - battle.camY) * 0.11;
+    battle.camZoom += (tgtZoom - battle.camZoom) * 0.09;
+
+    const scale = baseScale * battle.camZoom;
+    const viewW = cw / scale, viewH = ch / scale;
+    const clampedX = Math.max(viewW / 2, Math.min(WORLD_W - viewW / 2, battle.camX));
+    const clampedY = Math.max(viewH / 2, Math.min(WORLD_H - viewH / 2, battle.camY));
+    const shakeX = battle.shake ? (Math.random() - 0.5) * battle.shake : 0;
+    const shakeY = battle.shake ? (Math.random() - 0.5) * battle.shake : 0;
+    const offX = cw / 2 - clampedX * scale + shakeX;
+    const offY = ch / 2 - clampedY * scale + shakeY;
+
+    // Parallax Background
     const bgImg = getImg('map_' + battle.config.mapId);
     if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-      ctx.drawImage(bgImg, 0, 0, cw, ch);
+      const parX = -((clampedX / WORLD_W) - 0.5) * cw * 0.12;
+      const parY = -((clampedY / WORLD_H) - 0.5) * ch * 0.08;
+      ctx.drawImage(bgImg, parX - cw * 0.07, parY - ch * 0.05, cw * 1.14, ch * 1.10);
     } else {
       ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, cw, ch);
     }
@@ -2836,34 +2871,61 @@
     ctx.globalAlpha = 1;
 
     // Float texts
-    battle.floatTexts.forEach(ft => {
-      ctx.globalAlpha = Math.min(1, ft.life);
-      ctx.font = '900 16px Trebuchet MS, sans-serif'; ctx.textAlign = 'center';
-      ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
-      ctx.strokeText(ft.text, ft.x, ft.y);
-      ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y);
+        // Rising official item-activation icons above player head!
+    (battle.itemPopups || []).forEach(ip => {
+      const ic = getImg(ip.icon);
+      if (ic && ic.complete && ic.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ip.life * 1.5);
+        ctx.shadowColor = '#fde047'; ctx.shadowBlur = 12;
+        ctx.drawImage(ic, ip.x - 16, ip.y - 16, 32, 32);
+        ctx.restore();
+      }
     });
-    ctx.globalAlpha = 1;
+
+    battle.floatTexts.forEach(ft => {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, ft.life * 1.4);
+      ctx.font = 'bold 14px Trebuchet MS, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 3.5;
+      ctx.strokeText(ft.text, ft.x, ft.y);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    });
     ctx.restore();
 
-    // Tactical Minimap (top-right inside battle canvas, authentic DDTank!)
-    const mw = 136, mh = 68, mx = cw - mw - 12, my = 10;
+    // === REAL DDTANK v2.3 INTERACTIVE MINIMAP (Top-Right) ===
+    const mw = Math.min(176, Math.round(cw * 0.24)), mh = Math.round(mw * (WORLD_H / WORLD_W));
+    const mx = cw - mw - 12, my = 10;
+    battle._miniRect = { x: mx, y: my, w: mw, h: mh };
     ctx.save();
-    ctx.fillStyle = 'rgba(10, 14, 24, 0.78)';
-    ctx.strokeStyle = '#f5b935'; ctx.lineWidth = 2;
-    ctx.fillRect(mx, my, mw, mh);
+    ctx.fillStyle = 'rgba(12, 18, 32, 0.78)';
+    ctx.fillRect(mx - 2, my - 2, mw + 4, mh + 4);
     ctx.drawImage(terrainCanvas, mx, my, mw, mh);
+    // Units on minimap
     battle.units.forEach(u => {
       if (!u.alive) return;
-      ctx.fillStyle = u.team === 'player' ? '#38bdf8' : '#ef4444';
+      ctx.fillStyle = u.isPlayer ? '#38bdf8' : '#ef4444';
       ctx.beginPath();
-      ctx.arc(mx + (u.x / WORLD_W) * mw, my + (u.y / WORLD_H) * mh, u.role === 'boss' ? 4 : 3, 0, Math.PI * 2);
+      ctx.arc(mx + (u.x / WORLD_W) * mw, my + (u.y / WORLD_H) * mh, u.role === 'boss' ? 4.2 : 3.2, 0, Math.PI * 2);
       ctx.fill();
     });
-    ctx.strokeRect(mx, my, mw, mh);
+    // Flying projectile on minimap
+    battle.projectiles.forEach(p => {
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(mx + (p.x / WORLD_W) * mw, my + (p.y / WORLD_H) * mh, 2.8, 0, Math.PI * 2); ctx.fill();
+    });
+    // White camera viewport box
+    const vx = mx + ((clampedX - viewW / 2) / WORLD_W) * mw;
+    const vy = my + ((clampedY - viewH / 2) / WORLD_H) * mh;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;
+    ctx.strokeRect(vx, vy, (viewW / WORLD_W) * mw, (viewH / WORLD_H) * mh);
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+    ctx.strokeRect(mx - 2, my - 2, mw + 4, mh + 4);
     ctx.restore();
   }
-
   function drawCompass() {
     if (!battle) return;
     const player = battle.units.find(u => u.isPlayer);
@@ -2993,6 +3055,9 @@
     if (!player || !it || battle.selectedItems.includes(itemId)) return;
     if (player.stamina < it.cost) return toast('⚡ Energia insuficiente neste turno!');
     player.stamina -= it.cost;
+    if (it.icon && ASSETS[it.icon]) {
+      battle.itemPopups.push({ x: player.x, y: player.y - 36, icon: it.icon, life: 1.15, maxLife: 1.15 });
+    }
     if (it.instant) {
       if (itemId === 'heal') {
         player.hp = Math.min(player.maxHp, player.hp + 500); SFX.heal();
@@ -3176,6 +3241,26 @@
     }
     updateTopBar();
   });
+
+
+  // Minimap click/drag camera scouting (exact DDTank X1 feature)
+  const panFromMini = (e) => {
+    if (!battle || !battle._miniRect) return false;
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const m = battle._miniRect;
+    if (cx >= m.x && cx <= m.x + m.w && cy >= m.y && cy <= m.y + m.h) {
+      battle.camManualX = ((cx - m.x) / m.w) * WORLD_W;
+      battle.camManualY = ((cy - m.y) / m.h) * WORLD_H;
+      battle.camManualUntil = performance.now() + 3500;
+      return true;
+    }
+    return false;
+  };
+  canvas.addEventListener('pointerdown', (e) => { if (panFromMini(e)) battle.draggingMini = true; });
+  canvas.addEventListener('pointermove', (e) => { if (battle && battle.draggingMini) panFromMini(e); });
+  window.addEventListener('pointerup', () => { if (battle) battle.draggingMini = false; });
 
   window.DDT_GAME = { ASSETS, WEAPONS, WEAPON_BY_ID, ARENA_MAPS, SFX };
 

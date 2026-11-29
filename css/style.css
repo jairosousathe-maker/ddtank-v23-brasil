@@ -633,3 +633,17 @@ button:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.75); }
   touch-action: manipulation; user-select: none;
 }
 #mobile-pad button:active { background: #d97706; color: #fff; }
+
+/* === OFFICIAL DDTANK v2.3 HUD & POW CUT-IN FEEL === */
+#battle-hud {
+  background: linear-gradient(180deg, rgba(28,16,6,0.92), rgba(14,8,3,0.97)), url('../assets/ui/hud_bar.png') center/100% 100% no-repeat !important;
+  border-top: 2px solid #f59e0b !important;
+}
+#power-bar-track {
+  background-image: repeating-linear-gradient(90deg, transparent 0%, transparent 9.6%, rgba(255,248,220,0.45) 9.6%, rgba(255,248,220,0.45) 10%) !important;
+}
+#pow-cutin.show {
+  background: linear-gradient(115deg, rgba(15,8,4,0.94) 0%, rgba(185,28,28,0.92) 48%, rgba(245,158,11,0.95) 100%) !important;
+  border-top: 4px solid #fde047 !important; border-bottom: 4px solid #fde047 !important;
+  box-shadow: 0 0 60px rgba(245,158,11,0.85) !important;
+}
