@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DDTank v2.3 Brasil — Edição Clássica Fiel</title>
   <link rel="stylesheet" href="css/ddtank_v23.css">
+  <link rel="stylesheet" href="css/bag_v23.css">
 </head>
 <body>
   <div id="viewport-outer">
     <!-- PALCO OFICIAL 1000x600 (PROPORÇÃO CLÁSSICA FLASH v2.3) -->
     <div id="ddt-stage">
 
-      <!-- =====================================================
-           TELA DE ENTRADA / LOGIN CLÁSSICO v2.3
-           ===================================================== -->
+      <!-- TELA DE ENTRADA / LOGIN CLÁSSICO v2.3 -->
       <section id="screen-splash" class="screen active">
         <div class="splash-backdrop"></div>
         <div class="splash-panel">
@@ -46,14 +45,11 @@
         </div>
       </section>
 
-      <!-- =====================================================
-           PRAÇA PRINCIPAL (hall.swf — plaza_bg.jpg + nuvens)
-           ===================================================== -->
+      <!-- PRAÇA PRINCIPAL (hall.swf — plaza_bg.jpg + nuvens) -->
       <section id="screen-plaza" class="screen">
         <div id="plaza-bg-layer"></div>
         <div id="plaza-clouds-layer"></div>
 
-        <!-- Barra Superior do Jogador -->
         <header id="plaza-top-bar">
           <div class="player-plate" id="btn-top-profile" title="Abrir Perfil e Mochila">
             <div class="player-plate-av">
@@ -91,7 +87,6 @@
           </div>
         </header>
 
-        <!-- Card Compacto da Arma Equipada -->
         <div id="plaza-weapon-card" title="Clique para abrir a Mochila">
           <div class="pw-icon-wrap">
             <img id="pw-img" src="" alt="Arma">
@@ -103,7 +98,6 @@
           </div>
         </div>
 
-        <!-- 10 Prédios Clicáveis Alinhados ao hall.swf -->
         <div id="plaza-buildings">
           <button type="button" class="hall-hotspot hs-arena" style="left:48%;top:43%;" data-modal="arena">
             <span class="hall-plate plate-red">Salão de Jogos</span>
@@ -137,7 +131,6 @@
           </button>
         </div>
 
-        <!-- Chat Clássico (Inferior Esquerdo) -->
         <div id="plaza-chat-box">
           <div class="chat-header">
             <span>Chat do Servidor • v2.3 Brasil</span>
@@ -150,7 +143,6 @@
           </form>
         </div>
 
-        <!-- Barra Inferior Clássica (Inferior Direito) -->
         <nav id="plaza-toolbar">
           <button type="button" class="tb-btn" data-modal="bag"><span>Mochila</span></button>
           <button type="button" class="tb-btn" data-modal="quests"><span>Missões</span></button>
@@ -160,14 +152,10 @@
         </nav>
       </section>
 
-      <!-- =====================================================
-           TELA DE BATALHA CLÁSSICA (1000x600 • CANVAS 60 FPS)
-           ===================================================== -->
+      <!-- TELA DE BATALHA CLÁSSICA (1000x600 • CANVAS 60 FPS) -->
       <section id="screen-battle" class="screen">
-        <!-- Canvas Principal 1000x600 -->
         <canvas id="battle-canvas" width="1000" height="600"></canvas>
 
-        <!-- Barra Superior de Vento (Centro Topo) -->
         <div id="battle-wind-widget">
           <div class="wind-prev" id="hud-wind-prev" title="Vento do turno anterior">Ant: 0.0</div>
           <div class="wind-main">
@@ -177,7 +165,6 @@
           <div class="wind-lbl">VENTO</div>
         </div>
 
-        <!-- Relógio e Indicador de Turno (Topo Esquerdo) -->
         <div id="battle-turn-widget">
           <div class="turn-clock" id="hud-clock">15</div>
           <div class="turn-meta">
@@ -186,7 +173,6 @@
           </div>
         </div>
 
-        <!-- Minimapa Interativo (Topo Direito — 1 Caixa Branca = 1 Tela / 10 Distâncias) -->
         <div id="battle-minimap-wrap" title="Arraste para mover a câmera • A caixa branca mede exatamente 1 tela (10 distâncias)">
           <canvas id="minimap-canvas" width="196" height="92"></canvas>
           <div class="minimap-bar">
@@ -199,13 +185,11 @@
           </div>
         </div>
 
-        <!-- Barra Lateral Direita: Ordem de Turnos (Sistema Real de Delay) -->
         <aside id="battle-delay-list" title="Ordem de Turnos por Delay (menor delay joga primeiro)">
           <div class="delay-title">DELAY</div>
           <div id="delay-rows"></div>
         </aside>
 
-        <!-- Painel Auxiliar do Laboratório (visível apenas no modo Treino) -->
         <div id="lab-helper-box" class="hidden">
           <div class="lab-h-title">LABORATÓRIO DE FÍSICA v2.3</div>
           <div id="lab-h-body"></div>
@@ -216,7 +200,6 @@
           </div>
         </div>
 
-        <!-- Cut-in de POW (Usa pow_bg.jpg oficial) -->
         <div id="pow-overlay" class="hidden">
           <div class="pow-banner">
             <img id="pow-av-img" src="" alt="POW">
@@ -227,12 +210,10 @@
           </div>
         </div>
 
-        <!-- VS Intro / Resultado -->
         <div id="battle-banner-overlay" class="hidden">
           <div class="battle-banner-card" id="battle-banner-card"></div>
         </div>
 
-        <!-- Seletor de Emotes (61 GIFs oficiais) -->
         <div id="battle-emote-panel" class="hidden">
           <div class="ep-head">
             <span>Expressões Clássicas</span>
@@ -241,9 +222,7 @@
           <div id="battle-emote-grid"></div>
         </div>
 
-        <!-- HUD INFERIOR CLÁSSICO v2.3 (Sobre battle_hud_bar.png) -->
         <footer id="battle-hud-console">
-          <!-- Fila de Itens de Combate + Ferramentas + POW -->
           <div class="hud-items-row">
             <div class="hud-items-group" id="hud-combat-slots"></div>
             <div class="hud-items-sep"></div>
@@ -260,9 +239,7 @@
             </button>
           </div>
 
-          <!-- Controle Inferior: Bússola + Régua de Força 0-100 + Energia/Fúria + Botão Atirar -->
           <div class="hud-bottom-row">
-            <!-- Bússola Oficial -->
             <div class="hud-compass-box">
               <canvas id="compass-canvas" width="76" height="76"></canvas>
               <div class="compass-ctrls">
@@ -277,7 +254,6 @@
               </div>
             </div>
 
-            <!-- Régua de Força 0..100 + Energia 240 + Fúria 100 -->
             <div class="hud-power-box">
               <div class="hud-meters-top">
                 <div class="meter-wrap">
@@ -297,7 +273,6 @@
                 <div class="active-buffs" id="hud-active-buffs"></div>
               </div>
 
-              <!-- Régua de Força Clássica (10 blocos = 0 a 100) -->
               <div class="power-ruler-outer" id="power-ruler" title="Clique na régua para marcar sua força alvo • Segure ESPAÇO para atirar">
                 <div class="power-fill" id="hud-power-fill"></div>
                 <div class="power-last-mark" id="hud-last-mark" title="Força do último tiro"></div>
@@ -316,7 +291,6 @@
               </div>
             </div>
 
-            <!-- Botão Atirar -->
             <button type="button" id="btn-hud-fire" class="hud-fire-btn" title="Segure ESPAÇO ou pressione aqui">
               <span class="fire-main">ATIRAR</span>
               <span class="fire-sub">ESPAÇO</span>
@@ -325,9 +299,7 @@
         </footer>
       </section>
 
-      <!-- =====================================================
-           JANELA MODAL UNIFICADA (Salão, Ferreiro, Mochila, Shop...)
-           ===================================================== -->
+      <!-- JANELA MODAL UNIFICADA -->
       <div id="modal-overlay" class="hidden">
         <div id="modal-frame">
           <div class="modal-head">
@@ -339,14 +311,12 @@
         </div>
       </div>
 
-      <!-- Notificações / Toasts -->
       <div id="toast-layer"></div>
     </div>
   </div>
 
-  <!-- Manifesto Oficial de Assets do Repositório (mantido 100% intacto) -->
   <script src="js/assets_manifest.js"></script>
-  <!-- Motor Modular Limpo v2.3 (ES Modules — 0 conflitos, 100% GitHub Pages) -->
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/ui/bag_v23.js"></script>
 </body>
 </html>
