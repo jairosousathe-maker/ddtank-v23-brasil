@@ -3176,7 +3176,9 @@
     }
     updateTopBar();
   });
-})();
+
+  window.DDT_GAME = { ASSETS, WEAPONS, WEAPON_BY_ID, ARENA_MAPS, SFX };
+
 
 // Inicia trilha sonora oficial da Praça Principal (1012.flv -> bgm_plaza.mp3) na primeira interação
 document.addEventListener('pointerdown', () => { if (!SFX.bgmKey) SFX.playBgm('bgm_plaza'); }, { once: true });
@@ -3224,3 +3226,5 @@ window.registerExtraMaps = function(maps108) {
     }
   });
 };
+
+})();

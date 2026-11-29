@@ -9,8 +9,9 @@
    ========================================================================= */
 (function activateFullPack() {
   const readyCheck = setInterval(() => {
-    if (typeof ASSETS === 'undefined' || typeof WEAPONS === 'undefined' || typeof WEAPON_BY_ID === 'undefined') return;
+    if (!window.DDT_GAME) return;
     clearInterval(readyCheck);
+    const { ASSETS, WEAPONS, WEAPON_BY_ID, ARENA_MAPS, SFX } = window.DDT_GAME;
 
     // 1. Register ALL 61 official animated smallface GIFs (0.gif .. 60.gif)
     for (let i = 0; i <= 60; i++) {
