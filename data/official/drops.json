@@ -1,0 +1,50 @@
+{
+ "macro_drop": [
+  {
+   "section": "1",
+   "TemplateId": "1",
+   "Time": "24",
+   "Count": "5"
+  }
+ ],
+ "npc": {
+  "1": [
+   {
+    "section": "1",
+    "TemplateId": "1",
+    "Rate": "2000",
+    "Time": "24",
+    "Count": "1",
+    "IsBinding": "true"
+   },
+   {
+    "section": "2",
+    "TemplateId": "2",
+    "Rate": "1000000",
+    "Time": "24",
+    "Count": "1",
+    "IsBinding": "true"
+   }
+  ]
+ },
+ "center_macro_drop": [
+  {
+   "section": "1",
+   "TemplateId": "1",
+   "Time": "1",
+   "Count": "5"
+  },
+  {
+   "section": "2",
+   "TemplateId": "2",
+   "Time": "1",
+   "Count": "5"
+  },
+  {
+   "section": "3",
+   "TemplateId": "3",
+   "Time": "1",
+   "Count": "5"
+  }
+ ]
+}

@@ -51,6 +51,7 @@ export class BattleRenderer {
     ctx.translate(-cx, -cy);
 
     // 2. Terreno Destrutível Oficial (fore)
+    if (battle.terrain.deadCanvas) ctx.drawImage(battle.terrain.deadCanvas, 0, 0);
     ctx.drawImage(battle.terrain.canvas, 0, 0);
 
     // 3. Régua Visual de Distâncias no Modo Laboratório (100px = 1 distância; 1000px = 1 tela)
@@ -431,6 +432,7 @@ export class BattleRenderer {
         bctx.fillStyle = '#0f172a';
         bctx.fillRect(0, 0, mw, mh);
       }
+      if (battle.terrain.deadCanvas) bctx.drawImage(battle.terrain.deadCanvas, 0, 0, mw, mh);
       bctx.drawImage(battle.terrain.canvas, 0, 0, mw, mh);
       battle.terrain.dirtyMinimap = false;
     }

@@ -1,11 +1,14 @@
 // ============================================================================
 // Catálogo Oficial DDTank v2.3 Brasil (Baseado em TemplateAlllist.xml + Assets)
+// Atributos de combate das armas com templateId vêm de official_weapons.js (TemplateAlllist/BallList originais);
+// aqui ficam só apresentação (sprites, cores, preço, textos). Armas com customNoTemplate não existem no template original.
 // ============================================================================
+import { OFFICIAL_WEAPONS } from './official_weapons.js';
 
 export const WEAPONS = [
   // === ARMAS RARAS LENDÁRIAS ===
   {
-    id: 'boomerang', name: 'Verdadeiro Bumerangue do Amor', tier: 'rara',
+    id: 'boomerang', templateId: '7024', name: 'Verdadeiro Bumerangue do Amor', tier: 'rara',
     sprite: 'w_boomerang', gameSprite: 'w_battle_boomerang', showSprite: 'arm_show_boomerang',
     damage: 242, atk: 145, def: 25, agi: 145, luk: 145,
     minAngle: 15, maxAngle: 50, crater: 38, price: 3200, currency: 'cupons',
@@ -14,7 +17,7 @@ export const WEAPONS = [
     desc: 'Oficial v2.3 (15°–50°, Dano 242). +20% taxa crítica e POW Tempestade do Amor.'
   },
   {
-    id: 'pike', name: 'Verdadeira Lança da Antiguidade', tier: 'rara',
+    id: 'pike', customNoTemplate: true, name: 'Verdadeira Lança da Antiguidade', tier: 'rara',
     sprite: 'w_pike', gameSprite: 'w_battle_pike', showSprite: 'arm_show_pike',
     damage: 242, atk: 165, def: 135, agi: 145, luk: 145,
     minAngle: 15, maxAngle: 50, crater: 40, price: 3200, currency: 'cupons',
@@ -23,7 +26,7 @@ export const WEAPONS = [
     desc: 'Oficial v2.3 (15°–50°, Dano 242). Ignora 25% da armadura e POW Trovejante.'
   },
   {
-    id: 'bullhead', name: 'Verdadeira Cabeça de Boi', tier: 'rara',
+    id: 'bullhead', customNoTemplate: true, name: 'Verdadeira Cabeça de Boi', tier: 'rara',
     sprite: 'w_bullhead', gameSprite: 'w_bullhead', showSprite: 'w_bullhead',
     damage: 245, atk: 205, def: 185, agi: 95, luk: 145,
     minAngle: 20, maxAngle: 65, crater: 56, price: 3500, currency: 'cupons',
@@ -34,7 +37,7 @@ export const WEAPONS = [
 
   // === ARMAS SUPER / WOW ===
   {
-    id: 'sbombpack', name: 'SUPER Canhão (WOW)', tier: 'super',
+    id: 'sbombpack', templateId: '7015', name: 'SUPER Canhão (WOW)', tier: 'super',
     sprite: 'w_sbombpack', gameSprite: 'arm_game_Sbombpack', showSprite: 'arm_show_Sbombpack',
     damage: 225, atk: 275, def: 66, agi: 44, luk: 33,
     minAngle: 20, maxAngle: 50, crater: 48, price: 1500, currency: 'cupons',
@@ -43,7 +46,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–50°, ATQ 275). Alto poder de ataque e escavação.'
   },
   {
-    id: 'sbomb', name: 'SUPER Granada (WOW)', tier: 'super',
+    id: 'sbomb', templateId: '7016', name: 'SUPER Granada (WOW)', tier: 'super',
     sprite: 'w_sbomb', gameSprite: 'arm_game_Sbomb', showSprite: 'arm_show_Sbomb',
     damage: 220, atk: 44, def: 275, agi: 33, luk: 66,
     minAngle: 55, maxAngle: 70, crater: 46, price: 1450, currency: 'cupons',
@@ -52,7 +55,7 @@ export const WEAPONS = [
     desc: 'Oficial (55°–70°, DEF 275). Especialista em ângulo alto e defesa.'
   },
   {
-    id: 'sdart', name: 'SUPER Estrela Ninja (WOW)', tier: 'super',
+    id: 'sdart', templateId: '7017', name: 'SUPER Estrela Ninja (WOW)', tier: 'super',
     sprite: 'w_sdart', gameSprite: 'arm_game_Sdart', showSprite: 'arm_show_Sdart',
     damage: 210, atk: 66, def: 33, agi: 275, luk: 44,
     minAngle: 15, maxAngle: 50, crater: 30, price: 1400, currency: 'cupons',
@@ -61,7 +64,7 @@ export const WEAPONS = [
     desc: 'Oficial (15°–50°, AGI 275). Delay ultra baixo para turnos rápidos.'
   },
   {
-    id: 'selectricbar', name: 'SUPER Trovão (WOW)', tier: 'super',
+    id: 'selectricbar', templateId: '7018', name: 'SUPER Trovão (WOW)', tier: 'super',
     sprite: 'w_selectricbar', gameSprite: 'arm_game_Selectricbar', showSprite: 'arm_show_Selectricbar',
     damage: 220, atk: 33, def: 44, agi: 66, luk: 275,
     minAngle: 25, maxAngle: 60, crater: 36, price: 1500, currency: 'cupons',
@@ -70,7 +73,7 @@ export const WEAPONS = [
     desc: 'Oficial (25°–60°, SOR 275). Altíssima taxa de acertos críticos.'
   },
   {
-    id: 'sbrick', name: 'SUPER Tijolo (WOW)', tier: 'super',
+    id: 'sbrick', templateId: '7019', name: 'SUPER Tijolo (WOW)', tier: 'super',
     sprite: 'w_sbrick', gameSprite: 'arm_game_Sbrick', showSprite: 'arm_show_Sbrick',
     damage: 220, atk: 198, def: 143, agi: 33, luk: 44,
     minAngle: 20, maxAngle: 65, crater: 45, price: 1400, currency: 'cupons',
@@ -79,7 +82,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–65°). Combinação brutal de ATQ 198 e DEF 143.'
   },
   {
-    id: 'sfruit', name: 'SUPER Cesta de Frutas (WOW)', tier: 'super',
+    id: 'sfruit', templateId: '7020', name: 'SUPER Cesta de Frutas (WOW)', tier: 'super',
     sprite: 'w_sfruit', gameSprite: 'arm_game_Sfruit', showSprite: 'arm_show_Sfruit',
     damage: 210, atk: 44, def: 33, agi: 143, luk: 198,
     minAngle: 20, maxAngle: 50, crater: 36, price: 1350, currency: 'cupons',
@@ -88,7 +91,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–50°). Agilidade e sorte equilibradas.'
   },
   {
-    id: 'sopsbox', name: 'SUPER Kit Médico (WOW)', tier: 'super',
+    id: 'sopsbox', templateId: '7021', name: 'SUPER Kit Médico (WOW)', tier: 'super',
     sprite: 'w_sopsbox', gameSprite: 'arm_game_SOPSbox', showSprite: 'arm_show_SOPSbox',
     damage: 210, atk: 143, def: 33, agi: 198, luk: 44,
     minAngle: 15, maxAngle: 45, crater: 34, price: 1350, currency: 'cupons',
@@ -97,7 +100,7 @@ export const WEAPONS = [
     desc: 'Oficial (15°–45°). Tiros rasantes e turnos velozes.'
   },
   {
-    id: 'sclosestool', name: 'SUPER Desentupidor (WOW)', tier: 'super',
+    id: 'sclosestool', templateId: '7022', name: 'SUPER Desentupidor (WOW)', tier: 'super',
     sprite: 'w_sclosestool', gameSprite: 'arm_game_Sclosestool', showSprite: 'arm_show_Sclosestool',
     damage: 220, atk: 44, def: 198, agi: 33, luk: 143,
     minAngle: 20, maxAngle: 45, crater: 44, price: 1400, currency: 'cupons',
@@ -106,7 +109,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–45°). Defesa pesada e excelente escavação.'
   },
   {
-    id: 'stelevision', name: 'SUPER Televisão (WOW)', tier: 'super',
+    id: 'stelevision', templateId: '7023', name: 'SUPER Televisão (WOW)', tier: 'super',
     sprite: 'w_stelevision', gameSprite: 'arm_game_Stelevision', showSprite: 'arm_show_Stelevision',
     damage: 220, atk: 104, def: 105, agi: 104, luk: 105,
     minAngle: 50, maxAngle: 70, crater: 40, price: 1450, currency: 'cupons',
@@ -115,7 +118,7 @@ export const WEAPONS = [
     desc: 'Oficial (50°–70°). Equilíbrio absoluto em todos os atributos.'
   },
   {
-    id: 'goldgun', name: 'VIP AK-48 Dourada', tier: 'super',
+    id: 'goldgun', templateId: '7005', name: 'VIP AK-48 Dourada', tier: 'super',
     sprite: 'w_goldgun', gameSprite: 'arm_game_goldgun', showSprite: 'arm_show_goldgun',
     damage: 215, atk: 300, def: 55, agi: 20, luk: 15,
     minAngle: 20, maxAngle: 40, crater: 34, price: 1900, currency: 'cupons',
@@ -124,7 +127,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–40°, ATQ 300). O maior ataque base das armas clássicas.'
   },
   {
-    id: 'queenbow', name: 'Arco da Rainha Formiga', tier: 'super',
+    id: 'queenbow', customNoTemplate: true, name: 'Arco da Rainha Formiga', tier: 'super',
     sprite: 'w_queenbow', gameSprite: 'arm_game_bow3', showSprite: 'arm_show_bow3',
     damage: 218, atk: 170, def: 130, agi: 185, luk: 170,
     minAngle: 25, maxAngle: 65, crater: 32, price: 1750, currency: 'cupons',
@@ -135,7 +138,7 @@ export const WEAPONS = [
 
   // === ARMAS VIP & CLÁSSICAS ===
   {
-    id: 'vip_cannon', name: 'VIP Canhão', tier: 'vip',
+    id: 'vip_cannon', templateId: '7006', name: 'VIP Canhão', tier: 'vip',
     sprite: 'wp_bombpack', gameSprite: 'arm_game_bombpack', showSprite: 'arm_show_bombpack',
     damage: 205, atk: 250, def: 60, agi: 40, luk: 30,
     minAngle: 20, maxAngle: 50, crater: 44, price: 6500, currency: 'gold',
@@ -143,7 +146,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–50°, ATQ 250).'
   },
   {
-    id: 'vip_bomb', name: 'VIP Granada', tier: 'vip',
+    id: 'vip_bomb', templateId: '7007', name: 'VIP Granada', tier: 'vip',
     sprite: 'w_bsh', gameSprite: 'arm_game_bomb', showSprite: 'arm_show_bomb',
     damage: 200, atk: 40, def: 250, agi: 30, luk: 60,
     minAngle: 55, maxAngle: 70, crater: 40, price: 6000, currency: 'gold',
@@ -151,7 +154,7 @@ export const WEAPONS = [
     desc: 'Oficial (55°–70°, DEF 250).'
   },
   {
-    id: 'vip_dart', name: 'VIP Estrela Ninja', tier: 'vip',
+    id: 'vip_dart', templateId: '7008', name: 'VIP Estrela Ninja', tier: 'vip',
     sprite: 'wp_dart', gameSprite: 'arm_game_dart', showSprite: 'arm_show_dart',
     damage: 190, atk: 60, def: 30, agi: 250, luk: 40,
     minAngle: 15, maxAngle: 50, crater: 28, price: 5800, currency: 'gold',
@@ -159,7 +162,7 @@ export const WEAPONS = [
     desc: 'Oficial (15°–50°, AGI 250).'
   },
   {
-    id: 'vip_thunder', name: 'VIP Trovão', tier: 'vip',
+    id: 'vip_thunder', templateId: '7009', name: 'VIP Trovão', tier: 'vip',
     sprite: 'wp_electric', gameSprite: 'arm_game_electricbar', showSprite: 'arm_show_electricbar',
     damage: 200, atk: 30, def: 40, agi: 60, luk: 250,
     minAngle: 25, maxAngle: 60, crater: 34, price: 6200, currency: 'gold',
@@ -167,7 +170,7 @@ export const WEAPONS = [
     desc: 'Oficial (25°–60°, SOR 250).'
   },
   {
-    id: 'vip_brick', name: 'VIP Tijolo', tier: 'vip',
+    id: 'vip_brick', templateId: '7010', name: 'VIP Tijolo', tier: 'vip',
     sprite: 'wp_brick', gameSprite: 'arm_game_brick', showSprite: 'arm_show_brick',
     damage: 200, atk: 180, def: 130, agi: 30, luk: 40,
     minAngle: 20, maxAngle: 65, crater: 40, price: 5800, currency: 'gold',
@@ -175,7 +178,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–65°).'
   },
   {
-    id: 'vip_fruit', name: 'VIP Cesta de Frutas', tier: 'vip',
+    id: 'vip_fruit', templateId: '7011', name: 'VIP Cesta de Frutas', tier: 'vip',
     sprite: 'wp_fruit', gameSprite: 'arm_game_fruit', showSprite: 'arm_show_fruit',
     damage: 195, atk: 40, def: 30, agi: 130, luk: 180,
     minAngle: 20, maxAngle: 50, crater: 34, price: 5500, currency: 'gold',
@@ -183,7 +186,7 @@ export const WEAPONS = [
     desc: 'Oficial (20°–50°).'
   },
   {
-    id: 'vip_medkit', name: 'VIP Kit Médico', tier: 'vip',
+    id: 'vip_medkit', templateId: '7012', name: 'VIP Kit Médico', tier: 'vip',
     sprite: 'wp_opsbox', gameSprite: 'arm_game_OPSbox', showSprite: 'arm_show_OPSbox',
     damage: 195, atk: 130, def: 30, agi: 180, luk: 40,
     minAngle: 15, maxAngle: 45, crater: 32, price: 5500, currency: 'gold',
@@ -191,7 +194,7 @@ export const WEAPONS = [
     desc: 'Oficial (15°–45°).'
   },
   {
-    id: 'ak48', name: 'VIP AK-48', tier: 'comum',
+    id: 'ak48', templateId: '7003', name: 'VIP AK-48', tier: 'comum',
     sprite: 'w_gun', gameSprite: 'arm_game_gun', showSprite: 'arm_show_gun',
     damage: 185, atk: 100, def: 48, agi: 18, luk: 15,
     minAngle: 35, maxAngle: 60, crater: 32, price: 2500, currency: 'gold',
@@ -199,7 +202,7 @@ export const WEAPONS = [
     desc: 'Oficial (35°–60°). Clássica AK-48.'
   },
   {
-    id: 'bow', name: 'VIP Arco Clássico', tier: 'comum',
+    id: 'bow', templateId: '7002', name: 'VIP Arco Clássico', tier: 'comum',
     sprite: 'w_bow', gameSprite: 'arm_game_bow', showSprite: 'arm_show_bow',
     damage: 175, atk: 100, def: 24, agi: 16, luk: 10,
     minAngle: 35, maxAngle: 65, crater: 28, price: 1500, currency: 'gold',
@@ -207,7 +210,7 @@ export const WEAPONS = [
     desc: 'Oficial (35°–65°).'
   },
   {
-    id: 'axe', name: 'VIP Machado de Pedra', tier: 'comum',
+    id: 'axe', templateId: '7001', name: 'VIP Machado de Pedra', tier: 'comum',
     sprite: 'w_axe', gameSprite: 'arm_game_axe', showSprite: 'arm_show_axe',
     damage: 175, atk: 16, def: 100, agi: 10, luk: 24,
     minAngle: 25, maxAngle: 60, crater: 34, price: 800, currency: 'gold',
@@ -215,6 +218,21 @@ export const WEAPONS = [
     desc: 'Oficial (25°–60°). Arma inicial clássica.'
   }
 ];
+
+// Sobrescreve os números de combate com os valores oficiais do template
+for (const w of WEAPONS) {
+  const t = w.templateId && OFFICIAL_WEAPONS[w.templateId];
+  if (!t) continue;
+  w.atk = Number(t.Attack);
+  w.def = Number(t.Defence);
+  w.agi = Number(t.Agility);
+  w.luk = Number(t.Luck);
+  w.minAngle = Number(t.Property5);
+  w.maxAngle = Number(t.Property6);
+  w.damage = Number(t.Property7);
+  w.ballId = Number(t.Property1);     // bola do tiro normal
+  w.ballPowId = Number(t.Property2);  // bola do tiro POW
+}
 
 export const WEAPON_BY_ID = Object.fromEntries(WEAPONS.map(w => [w.id, w]));
 

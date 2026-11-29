@@ -970,5 +970,187 @@
     "h": 1425,
     "weight": 10,
     "drag": 2
+  },
+  {
+    "id": "1022",
+    "name": null,
+    "type": null,
+    "w": 2079,
+    "h": 1000,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1063",
+    "name": null,
+    "type": null,
+    "w": 2268,
+    "h": 1350,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1064",
+    "name": null,
+    "type": null,
+    "w": 1995,
+    "h": 1278,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1066",
+    "name": null,
+    "type": null,
+    "w": 2268,
+    "h": 1286,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1069",
+    "name": null,
+    "type": null,
+    "w": 2268,
+    "h": 1350,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1070",
+    "name": null,
+    "type": null,
+    "w": 1995,
+    "h": 1278,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1071",
+    "name": null,
+    "type": null,
+    "w": 2551,
+    "h": 1616,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1077",
+    "name": null,
+    "type": null,
+    "w": 1871,
+    "h": 1192,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1079",
+    "name": null,
+    "type": null,
+    "w": 1995,
+    "h": 1278,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1081",
+    "name": null,
+    "type": null,
+    "w": 1871,
+    "h": 1192,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1115",
+    "name": null,
+    "type": null,
+    "w": 1871,
+    "h": 1192,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1116",
+    "name": null,
+    "type": null,
+    "w": 2268,
+    "h": 1350,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
+  },
+  {
+    "id": "1117",
+    "name": null,
+    "type": null,
+    "w": 1995,
+    "h": 1278,
+    "weight": 10,
+    "drag": 2,
+    "source": "terrain_only",
+    "inferred": [
+      "weight",
+      "drag"
+    ]
   }
 ]

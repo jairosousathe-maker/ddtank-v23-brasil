@@ -8,6 +8,7 @@ import { AudioSys } from '../core/audio.js';
 import { WEAPONS, WEAPON_BY_ID, COMBAT_SLOTS, TOOL_SLOTS, getAllMaps } from '../data/catalog.js';
 import { GameState, computePlayerStats, grantRewards, saveState } from '../data/state.js';
 import { DestructibleTerrain } from './terrain.js';
+import { loadTerrain, loadBombSet, ballIdFor } from '../data/tiles.js';
 import { BattleRenderer } from './renderer.js';
 
 class Combatant {
@@ -191,7 +192,18 @@ export class BattleEngine {
       tomb: loaded.ic_tomb
     };
 
-    this.terrain.initFromImage(this.images.fore);
+    // Terreno exato (fore.map/dead.map + imagens originais) quando o mapa existe em assets/terrain; senão, imagem reduzida
+    const tiles = await loadTerrain(mapDef.id);
+    if (tiles && (tiles.fore || tiles.dead)) {
+      const [foreImg, deadImg] = await Promise.all([
+        tiles.foreUrl ? loadImage(tiles.foreUrl) : null,
+        tiles.deadUrl ? loadImage(tiles.deadUrl) : null
+      ]);
+      this.terrain.initFromTiles(tiles.fore, tiles.dead, foreImg, deadImg);
+    } else {
+      this.terrain.initFromImage(this.images.fore);
+    }
+    this.bombs = await loadBombSet();
     this.spawnActors(cfg, pStats);
 
     // Vento inicial
@@ -649,6 +661,7 @@ export class BattleEngine {
         isAtomic: spec.isAtomic,
         dmgBonus: spec.dmgBonus,
         dmgMult: spec.dmgMult,
+        bombId: (spec.isFly || spec.isIce || spec.isAtomic) ? null : ballIdFor(a.weapon.id, spec.isPow),
         crater: spec.isFly ? 0 : (spec.isIce ? 18 : Math.round(a.crater * (spec.isPow ? 1.45 : 1) * (spec.isAtomic ? 1.85 : 1)))
       });
     }
@@ -669,7 +682,7 @@ export class BattleEngine {
 
     // Cratera no terreno destrutível
     if (p.crater > 0) {
-      this.terrain.carveCrater(p.x, p.y, p.crater);
+      this.terrain.carveBomb(p.x, p.y, this.bombs && p.bombId ? this.bombs.get(p.bombId) : null, p.crater);
     }
 
     // Efeitos visuais + som + tremor
