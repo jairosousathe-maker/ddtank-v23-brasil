@@ -1,4 +1,4 @@
-// Manifesto oficial definitivo do DDTank v2.3 Brasil (GitHub Edition)
+// Manifesto oficial completo do DDTank v2.3 Brasil (Drive Parity Edition)
 window.DDT_ASSETS = {
   "w_boomerang": "assets/weapons/w_boomerang.png",
   "w_pike": "assets/weapons/w_pike.png",
@@ -129,5 +129,7 @@ window.DDT_ASSETS = {
   "map_1092": "assets/maps/map_1092.jpg",
   "fore_1092": "assets/maps/fore_1092.webp",
   "map_1076": "assets/maps/map_1076.jpg",
-  "fore_1076": "assets/maps/fore_1076.webp"
+  "fore_1076": "assets/maps/fore_1076.webp",
+  "room_bg": "assets/ui/room_bg.jpg",
+  "store_bg": "assets/ui/store_bg.jpg"
 };

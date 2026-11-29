@@ -2962,12 +2962,26 @@
     document.getElementById('btn-offhand').addEventListener('click', useOffhand);
     document.getElementById('btn-pow').addEventListener('click', togglePow);
     document.getElementById('btn-emote')?.addEventListener('click', () => {
-      if (!battle) return;
-      const pl = battle.units.find(u => u.isPlayer && u.alive);
-      if (!pl) return;
-      const emotes = ['😄 Boa jogada!', '😡 Toma essa no 65°!', '😂 Errou feio!', '😭 Ai, meu HP!', '😍 Que tiro lindo!', '😎 Sem choro no X1!'];
-      pl.speech = emotes[Math.floor(Math.random() * emotes.length)];
-      pl.speechTimer = 2.5;
+      const pk = document.getElementById('emote-picker');
+      if (!pk) return;
+      if (!pk.dataset.built) {
+        const keys = ['emote_0','emote_1','emote_2','emote_5','emote_13','emote_15','emote_16','emote_44','emote_52','emote_56'].filter(k => ASSETS[k]);
+        pk.innerHTML = keys.map(k => `<button data-emk="${k}"><img src="${ASSETS[k]}" alt="${k}"></button>`).join('');
+        pk.querySelectorAll('[data-emk]').forEach(b => b.addEventListener('click', () => {
+          const fl = document.getElementById('battle-emote-float');
+          const fi = document.getElementById('battle-emote-img');
+          if (fl && fi) {
+            fi.src = ASSETS[b.dataset.emk];
+            fl.classList.add('show');
+            clearTimeout(window._emT);
+            window._emT = setTimeout(() => fl.classList.remove('show'), 2800);
+          }
+          pk.classList.remove('open');
+          SFX.click();
+        }));
+        pk.dataset.built = '1';
+      }
+      pk.classList.toggle('open');
       SFX.click();
     });
   }
@@ -3166,3 +3180,47 @@
 
 // Inicia trilha sonora oficial da Praça Principal (1012.flv -> bgm_plaza.mp3) na primeira interação
 document.addEventListener('pointerdown', () => { if (!SFX.bgmKey) SFX.playBgm('bgm_plaza'); }, { once: true });
+
+// === DRIVE PARITY EDITION: SPLASH & MOBILE TOUCH CONTROLS ===
+(function initDriveParityUI() {
+  const sp = document.getElementById('splash-screen');
+  const inp = document.getElementById('splash-nick');
+  const btn = document.getElementById('btn-enter-game');
+  if (inp && state?.nick) inp.value = state.nick;
+  if (btn && sp) {
+    btn.addEventListener('click', () => {
+      if (inp && inp.value.trim()) { state.nick = inp.value.trim(); saveState(); }
+      sp.style.display = 'none';
+      SFX.init();
+      SFX.playBgm('bgm_plaza');
+      SFX.forgeOk();
+    });
+  }
+  const bindHold = (id, keyName) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const on = (e) => { e.preventDefault(); if (battle) battle.keys[keyName] = true; };
+    const off = (e) => { e.preventDefault(); if (battle) battle.keys[keyName] = false; };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('pointercancel', off);
+  };
+  bindHold('mp-left', 'ArrowLeft');
+  bindHold('mp-right', 'ArrowRight');
+  bindHold('mp-up', 'ArrowUp');
+  bindHold('mp-down', 'ArrowDown');
+})();
+
+// Registra automaticamente novos mapas descompactados pelo pipeline import_all_8466.py
+window.registerExtraMaps = function(maps108) {
+  if (!Array.isArray(maps108)) return;
+  const known = new Set(ARENA_MAPS.map(m => String(m.mapId)));
+  maps108.forEach(m => {
+    const id = String(m.id);
+    if (!known.has(id) && ASSETS['map_' + id] && ASSETS['fore_' + id]) {
+      ARENA_MAPS.push({ id, name: `${m.name || 'Mapa'} (${id})`, mapId: id });
+      known.add(id);
+    }
+  });
+};

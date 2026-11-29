@@ -7,6 +7,20 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- TELA DE ENTRADA CLÁSSICA DDTANK v2.3 BRASIL -->
+  <div id="splash-screen">
+    <div class="splash-card">
+      <div class="splash-logo">🎯 DDTank v2.3 Brasil</div>
+      <div class="splash-sub">Edição Drive Parity • 15 Mapas Oficiais • Trilhas MP3 • 8 Trajes • 7 Bosses Animados</div>
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0;">
+        <input id="splash-nick" value="AtiradorBR" maxlength="16" style="padding:8px 12px;border-radius:8px;background:#140a04;color:#fde047;border:2px solid #b45309;font-weight:900;width:180px;text-align:center;">
+      </div>
+      <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+      <div style="font-size:11.5px;color:#d6c2a1;margin-bottom:14px;">Recursos carregados do repositório oficial • Pronto para jogar</div>
+      <button class="btn-primary" id="btn-enter-game" style="width:100%;padding:12px;font-size:15px;">⚔️ ENTRAR NA PRAÇA PRINCIPAL</button>
+    </div>
+  </div>
+
 <div id="app">
   <!-- TOP STATUS BAR -->
   <header id="top-bar">
@@ -113,6 +127,14 @@
 
       <div id="canvas-wrap">
         <canvas id="battle-canvas"></canvas>
+      <div id="battle-emote-float"><img id="battle-emote-img" src="" alt="Emote"></div>
+      <div id="mobile-pad" aria-label="Controles móveis">
+        <button id="mp-left" title="Andar Esquerda">◀</button>
+        <button id="mp-right" title="Andar Direita">▶</button>
+        <button id="mp-up" title="Subir Ângulo">▲</button>
+        <button id="mp-down" title="Descer Ângulo">▼</button>
+      </div>
+      <div id="emote-picker"></div>
         <div id="vs-overlay"><div class="vs-cards" id="vs-cards"></div><div class="vs-title">⚡ X1 BATALHA! ⚡</div></div>
         <div id="pow-cutin">
           <img id="pow-cutin-img" src="" alt="">
@@ -181,5 +203,6 @@
 
 <script src="js/assets_manifest.js"></script>
 <script src="js/game.js"></script>
+<script src="js/catalog_loader.js"></script>
 </body>
 </html>
