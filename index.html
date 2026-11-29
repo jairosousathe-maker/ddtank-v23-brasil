@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DDTank v2.3 Brasil — Edição Clássica Fiel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- TOP STATUS BAR -->
+  <header id="top-bar">
+    <div class="top-left">
+      <div class="avatar-badge" id="btn-open-profile" title="Perfil e Atributos">⚔️</div>
+      <div class="player-meta">
+        <div class="player-name-row">
+          <span id="ui-nick">AtiradorBR</span>
+          <span class="lvl-pill" id="ui-lvl">Nv. 5</span>
+          <span class="fc-pill" id="ui-fc">FC 0</span>
+        </div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="ui-xp-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="currencies">
+      <div class="curr-chip curr-gold" title="Ouro">🪙 <span id="ui-gold">0</span></div>
+      <div class="curr-chip curr-cupom" title="Cupons">💎 <span id="ui-cupons">0</span></div>
+      <div class="curr-chip curr-medal" title="Medalhas">🏅 <span id="ui-medals">0</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="ddt-sm-btn" id="btn-sound">🔊 Som</button>
+      <button class="ddt-sm-btn" id="btn-help">❓ Guia</button>
+    </div>
+  </header>
+
+  <main id="main-stage">
+    <!-- PRAÇA PRINCIPAL REAL (hall.swf) -->
+    <section id="plaza-view">
+      <div id="plaza-canvas-stage">
+        <!-- Equipped Weapon Mini Card -->
+        <div id="plaza-hero-card">
+          <img id="plaza-weapon-img" src="" alt="Arma">
+          <div style="font-size:10.5px;line-height:1.3;">
+            <div id="plaza-weapon-name" style="font-weight:900;font-size:11.5px;color:#fde047;">Arma</div>
+            <div id="plaza-weapon-stats" style="color:#fef3c7;">Dano: 0</div>
+            <div id="plaza-weapon-perk" style="color:#86efac;font-size:9.5px;">Pronto</div>
+          </div>
+        </div>
+
+        <!-- ALL 10 AUTHENTIC BUILDINGS ALIGNED TO hall.swf -->
+        <button class="bldg-pin" style="left:48%; top:42%;" data-open="arena">
+          <span class="bldg-sign sign-red">⚔️ Salão de Jogos</span>
+        </button>
+        <button class="bldg-pin" style="left:58%; top:80%;" data-open="shop">
+          <span class="bldg-sign sign-purple">🛒 Shopping</span>
+        </button>
+        <button class="bldg-pin" style="left:87%; top:81%;" data-open="expedition">
+          <span class="bldg-sign sign-blue">⚓ Expedição (Docas)</span>
+        </button>
+        <button class="bldg-pin" style="left:47%; top:14%;" data-open="smith">
+          <span class="bldg-sign">🔨 Ferreiro</span>
+        </button>
+        <button class="bldg-pin" style="left:70%; top:52%;" data-open="auction">
+          <span class="bldg-sign">⚖️ Leilão</span>
+        </button>
+        <button class="bldg-pin" style="left:87%; top:43%;" data-open="lab">
+          <span class="bldg-sign sign-green">📐 Laboratório</span>
+        </button>
+        <button class="bldg-pin" style="left:64%; top:12%;" data-open="guild">
+          <span class="bldg-sign">🏰 Sociedade</span>
+        </button>
+        <button class="bldg-pin" style="left:77%; top:21%;" data-open="spa">
+          <span class="bldg-sign">♨️ Fontes Termais</span>
+        </button>
+        <button class="bldg-pin" style="left:27%; top:55%;" data-open="church">
+          <span class="bldg-sign">⛪ Igreja</span>
+        </button>
+        <button class="bldg-pin" style="left:13%; top:20%;" data-open="fame">
+          <span class="bldg-sign">🏆 Hall da Fama</span>
+        </button>
+
+        <!-- World Chat (bottom-left) -->
+        <div id="plaza-chat">
+          <div style="font-weight:900;color:#fde047;font-size:10px;border-bottom:1px solid #6b3c17;padding-bottom:2px;margin-bottom:3px;">💬 Chat do Servidor (v2.3 Brasil)</div>
+          <div id="plaza-chat-log"></div>
+        </div>
+
+        <!-- Classic Bottom-Right DDTank Toolbar -->
+        <nav id="plaza-dock">
+          <button class="dock-btn" data-open="bag"><span class="ico">🎒</span>Mochila</button>
+          <button class="dock-btn" data-open="quests"><span class="ico">📜</span>Missões</button>
+          <button class="dock-btn" data-open="smith"><span class="ico">🔨</span>Ferreiro</button>
+          <button class="dock-btn" data-open="shop"><span class="ico">🛒</span>Shopping</button>
+          <button class="dock-btn" data-open="profile"><span class="ico">👤</span>Perfil</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- BATTLE VIEW -->
+    <section id="battle-view">
+      <div id="battle-top-hud">
+        <div style="display:flex;align-items:center;gap:6px;"><span class="turn-timer-clock" id="hud-timer" title="Tempo restante do turno">10</span><div class="turn-banner" id="hud-turn-info">Turno 1 • Sua Vez</div></div>
+        <div class="wind-box" title="Vento Dinâmico (-5.0 a +5.0)">
+          <span id="hud-wind-arrow">➡</span>
+          <span>VENTO</span>
+          <span class="wind-val" id="hud-wind-val">0.0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="hud-stage-label" style="font-size:11px;color:#fde68a;font-weight:800;">Arena</span>
+          <button class="ddt-sm-btn" id="btn-pass-turn" title="Pular Turno (P)">⏭ Pular</button>
+          <button class="ddt-sm-btn" id="btn-exit-battle" style="background:var(--ddt-red);border-color:#fecaca;">🏳 Sair</button>
+        </div>
+      </div>
+
+      <div id="canvas-wrap">
+        <canvas id="battle-canvas"></canvas>
+        <div id="vs-overlay"><div class="vs-cards" id="vs-cards"></div><div class="vs-title">⚡ X1 BATALHA! ⚡</div></div>
+        <div id="pow-cutin">
+          <img id="pow-cutin-img" src="" alt="">
+          <span id="pow-cutin-text">ESPECIAL POW!</span>
+        </div>
+      </div>
+
+      <div id="battle-hud">
+        <div class="items-bar" id="combat-items-bar"></div>
+        <div class="controls-row">
+          <div class="compass-wrap">
+            <canvas id="compass-canvas" width="52" height="52"></canvas>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style="display:flex;align-items:center;gap:3px;">
+                <button class="mini-ctrl" id="btn-move-left" title="Mover Esquerda (←)">◀</button>
+                <button class="mini-ctrl" id="btn-move-right" title="Mover Direita (→)">▶</button>
+                <button class="mini-ctrl" id="btn-ang-down" title="Baixar Ângulo (↓)">−</button>
+                <span class="angle-num" id="hud-angle">35°</span>
+                <button class="mini-ctrl" id="btn-ang-up" title="Subir Ângulo (↑)">+</button>
+              </div>
+              <div style="font-size:9.5px;color:#cbd5e1;" id="hud-angle-range">Limite: 15°–50°</div>
+            </div>
+          </div>
+
+          <div class="power-section">
+            <div class="power-bar-outer" id="power-bar-ruler" title="Clique na régua para marcar sua força alvo (como no DDTank original!)">
+              <div class="power-gray-strip" id="hud-gray-strip"></div>
+              <div class="power-bar-fill" id="hud-power-fill"></div>
+              <div class="power-last-mark" id="hud-last-mark" title="Memória do último tiro"></div>
+              <div class="power-target-pin" id="hud-target-pin" title="Alvo marcado na régua"></div>
+              <div class="power-ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="power-label-row">
+              <span>Força: <b id="hud-power-num" style="color:#fff;">0</b> | Último: <b id="hud-last-num" style="color:#fb7185;">—</b></span>
+              <div class="meter-mini">
+                <span>⚡Energia</span>
+                <div class="stamina-bar-bg"><div class="stamina-fill" id="hud-stamina-fill" style="width:100%"></div></div>
+                <span>🔥Fúria</span>
+                <div class="stamina-bar-bg"><div class="rage-fill" id="hud-rage-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <button id="fire-btn" title="Segure ESPAÇO ou pressione aqui para carregar e soltar">🎯 ATIRAR</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 id="modal-title">Janela</h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-tabs" id="modal-tabs" style="display:none;"></div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-stack"></div>
+</div>
+
+
+
+<script src="js/assets_manifest.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

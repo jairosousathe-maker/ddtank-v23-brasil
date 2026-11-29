@@ -1,0 +1,12 @@
+{
+  "name": "ddtank-v23-brasil-server",
+  "version": "2.3.0",
+  "description": "Servidor est\u00e1tico e relay WebSocket para salas X1 do DDTank v2.3 Brasil",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

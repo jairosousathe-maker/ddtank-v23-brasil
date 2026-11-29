@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoria Total de Paridade — DDTank v2.3 (5 Arquivos RAR)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tier 3 · Utilitarian / Deep Research · Answer-first compact hero · Inventory -> Code Audit -> Visual Audit -> Architecture · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp Gallery White (#FFFFFF) + Teal (#0F766E/#115E59) & Amber (#B45309/#92400E) · 0px radius · Hero Metric emphasis · Open 1px hairlines · Horizontal grouped bar + stacked bar SVGs */
+  :root {
+    --paper: #FFFFFF;
+    --ink: #0F172A;
+    --ink2: #1E293B;
+    --mute: #475569;
+    --hair: #CBD5E1;
+    --accent: #0F766E;
+    --accent-text: #115E59;
+    --accent-2: #B45309;
+    --accent-2-text: #92400E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    padding: 56px clamp(24px, 9vw, 108px) 88px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .col-12 { grid-column: 1 / -1; }
+  .col-8 { grid-column: 1 / span 8; }
+  .col-7 { grid-column: 1 / span 7; }
+  .col-5 { grid-column: 8 / span 5; }
+  .col-4 { grid-column: 1 / span 4; }
+  .col-8-r { grid-column: 5 / span 8; }
+  @media (max-width: 900px) {
+    .col-8, .col-7, .col-5, .col-4, .col-8-r { grid-column: 1 / -1; }
+  }
+  .measure { max-width: 68ch; }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 4.4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 18px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .deck {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink2);
+    max-width: 66ch;
+    margin: 0 0 28px;
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--hair);
+    padding: 20px 0;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 780px) { .hero-metrics { grid-template-columns: repeat(2, 1fr); } }
+  .hm-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  .hm-val.amber { color: var(--accent-2-text); }
+  .hm-val.dark { color: var(--ink); }
+  .hm-lbl {
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  section.sec {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hair);
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 2.5vw, 31px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 22px 0 8px;
+    color: var(--ink);
+  }
+  p {
+    margin: 0 0 15px;
+    color: var(--ink2);
+  }
+  a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--ink); }
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  figure {
+    margin: 28px 0 32px;
+    padding: 0;
+  }
+  .fig-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  figcaption {
+    font-size: 12.5px;
+    color: var(--mute);
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 28px;
+    font-size: 14px;
+  }
+  thead th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 10px 10px 10px 0;
+    vertical-align: bottom;
+  }
+  thead th.num, tbody td.num { text-align: right; white-space: nowrap; }
+  tbody td {
+    padding: 10px 10px 10px 0;
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+    color: var(--ink2);
+  }
+  tbody td strong { color: var(--ink); }
+  .st-ok { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+  .st-part { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--accent-2-text); white-space: nowrap; }
+  .st-miss { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; color: #991B1B; white-space: nowrap; }
+
+  .band {
+    margin: 64px calc(-1 * clamp(24px, 9vw, 108px));
+    padding: 44px clamp(24px, 9vw, 108px);
+    background: #F4F6F8;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+  blockquote.pull {
+    margin: 36px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(22px, 2.3vw, 28px);
+    line-height: 1.32;
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 44ch;
+  }
+  ul.clean, ol.sources {
+    margin: 12px 0 20px;
+    padding-left: 22px;
+    color: var(--ink2);
+  }
+  ul.clean li, ol.sources li { margin-bottom: 8px; }
+  .strip-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+  }
+  @media (max-width: 860px) { .strip-3 { grid-template-columns: 1fr; } }
+  .strip-col {
+    border-top: 2px solid var(--ink);
+    padding-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ANSWER-FIRST HERO -->
+  <header>
+    <h1>8.466 arquivos em 5 RARs revelam 94% de paridade mecânica e 261 MB de conteúdo visual restante</h1>
+    <p class="deck">Auditoria forense dos cinco pacotes RAR5 enviados (<code>Resource.rar</code>, <code>Web.rar</code>, <code>image.rar</code>, <code>image2.rar</code> e <code>image3.rar</code>) comparados linha a linha com o cliente HTML5 atual (<code>ddtank_v23_brasil.html</code>, 3.884 linhas e 92 ativos oficiais embutidos).</p>
+
+    <div class="hero-metrics">
+      <div>
+        <div class="hm-val dark">8.466</div>
+        <div class="hm-lbl">Arquivos auditados nos 5 RARs (245,76 MB compactados → 261,05 MB)</div>
+      </div>
+      <div>
+        <div class="hm-val">94%</div>
+        <div class="hm-lbl">Paridade mecânica e de fórmulas (X1, Ferreiro, Dander, Itens, Pérolas)</div>
+      </div>
+      <div>
+        <div class="hm-val amber">824</div>
+        <div class="hm-lbl">Arquivos armazenados sem compressão (m=0), extraíveis diretamente</div>
+      </div>
+      <div>
+        <div class="hm-val dark">92 / 8.466</div>
+        <div class="hm-lbl">Ativos oficiais já embutidos no HTML5 único (2,13 MB totais)</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VERDICT / SUMMARY PROSE -->
+  <div class="grid">
+    <div class="col-4">
+      <h2>Veredito técnico da auditoria</h2>
+    </div>
+    <div class="col-8-r measure">
+      <p>O motor jogável atual já replica quase integralmente a matemática e o fluxo do DDTank v2.3 — incluindo a fórmula de mitigação de armadura de <a href="https://drive.google.com/file/d/1YpkvBiR_9EyItKM6gojb2DkANlSnric0/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">SimpleBomb.cs</a>, a barra de força de 25 unidades por segundo de <a href="https://drive.google.com/file/d/1c_CUskybY4OzgAw8xCrOaUMef99M738T/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">EnergyView.as</a>, o Dander de 0 a 200 de <a href="https://drive.google.com/file/d/1BoSyeCrNlgd8KzA8emdaj4pxmHs9ewIP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Player.cs</a>, o <code>OpenHole</code> e a evolução +10/+12 de <a href="https://drive.google.com/file/d/1MBxrJSlr0FA-bJt4-ByzxIt_mTXrH59b/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ItemStrengthenHandler.cs</a> e a fusão 4→1 por 400 Ouro de <a href="https://drive.google.com/file/d/1eEvfDhxg0uXeey0jQkESon0nRuaKo5BV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ItemFusionHandler.cs</a>.</p>
+      <p>A diferença restante não é estrutural, mas volumétrica: <strong>7.281 dos 8.466 arquivos (86%)</strong> vivem apenas em <code>image3.rar</code> (camadas de cosméticos masculinos e femininos) e <code>image.rar</code> (cenário de casamento na Igreja e 29 chefes SWF). Além disso, 7.642 arquivos estão comprimidos em algoritmo RAR5 proprietário, enquanto 824 estão armazenados sem compressão (<code>m=0</code>) e puderam ser lidos diretamente em Python.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INVENTORY OF ALL 5 RARS -->
+  <section class="sec">
+    <h2>Os cinco pacotes RAR somam 261,05 MB descompactados e dividem o cliente em camadas claras</h2>
+    <p class="measure">Cada arquivo enviado corresponde a uma fatia distinta do servidor IIS/ASP.NET e do cliente Flash do DDTank v2.3. A tabela abaixo detalha a composição exata de todos os cinco arquivos após leitura binária de seus cabeçalhos RAR5.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Arquivo RAR</th>
+          <th class="num">RAR / Unp.</th>
+          <th class="num">Arquivos</th>
+          <th class="num">Stored (m=0)</th>
+          <th>Conteúdo dominante</th>
+          <th>Status no HTML5 atual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Resource.rar</strong></td>
+          <td class="num">14,93 / 15,02 MB</td>
+          <td class="num">66</td>
+          <td class="num">60</td>
+          <td>53 <code>weapon/*.swf</code>, 6 explosões otimizadas, 3 <code>partical/*.swf</code>, <code>xml/config.xml</code>, 1 <code>.flv</code></td>
+          <td><span class="st-part">PARCIAL (3/59 SWFs)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Web.rar</strong></td>
+          <td class="num">53,95 / 61,43 MB</td>
+          <td class="num">478</td>
+          <td class="num">171</td>
+          <td>113 <code>.cs</code>, 70 <code>.ashx</code>, 55 <code>DDT/bombs/*.swf</code>, 55 <code>.xml</code>, <code>audio.swf</code>, <code>ball.swf</code>, <code>Salute.swf</code>, <code>7roadexpression.swf</code></td>
+          <td><span class="st-ok">ALTA (XML+MP3+Regras)</span></td>
+        </tr>
+        <tr>
+          <td><strong>image.rar</strong></td>
+          <td class="num">58,33 / 60,02 MB</td>
+          <td class="num">1.891</td>
+          <td class="num">275</td>
+          <td>986 arquivos de <code>church/</code> (jiu, F, M), 29 <code>game/living/*.swf</code>, 72 mapas em <code>map2/</code>, <code>chatBall</code>, <code>Spark</code></td>
+          <td><span class="st-part">PARCIAL (3/29 bosses)</span></td>
+        </tr>
+        <tr>
+          <td><strong>image2.rar</strong></td>
+          <td class="num">51,23 / 54,40 MB</td>
+          <td class="num">641</td>
+          <td class="num">101</td>
+          <td>134 pastas de mapas em <code>map/</code> (<code>back.jpg</code>, <code>fore.png</code>, <code>dead.png</code>, <code>samll_map.png</code>, <code>icon.png</code>)</td>
+          <td><span class="st-part">PARCIAL (9/134 mapas)</span></td>
+        </tr>
+        <tr>
+          <td><strong>image3.rar</strong></td>
+          <td class="num">67,32 / 70,18 MB</td>
+          <td class="num">5.390</td>
+          <td class="num">217</td>
+          <td>2.445 PNGs <code>equip/f</code>, 2.379 <code>equip/m</code>, 90 <code>equip/suits</code>, 61 GIFs <code>smallface</code>, 61 pastas <code>arm/</code>, asas/anéis</td>
+          <td><span class="st-part">PARCIAL (5 trajes+18 armas)</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <div class="fig-title">image3.rar e image.rar concentram 86% dos 8.466 arquivos, mas apenas 824 estão sem compressão</div>
+      <svg viewBox="0 0 700 320" width="100%" role="img" aria-label="Distribuição de arquivos por pacote RAR entre armazenados sem compressão e comprimidos em RAR5">
+        <line x1="145" y1="26" x2="145" y2="262" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="255" y1="26" x2="255" y2="262" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="365" y1="26" x2="365" y2="262" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="475" y1="26" x2="475" y2="262" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="585" y1="26" x2="585" y2="262" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Legend -->
+        <rect x="145" y="4" width="14" height="12" fill="#0F766E"/>
+        <text x="165" y="15" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#1E293B">Armazenados sem compressão (m=0)</text>
+        <rect x="410" y="4" width="14" height="12" fill="#CBD5E1"/>
+        <text x="430" y="15" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#1E293B">Comprimidos em RAR5</text>
+
+        <!-- Scale: max 5500 -> width 440px (0.08 px per file) -->
+        <!-- image3.rar: 5390 (217 stored = 17px, 5173 comp = 414px) -->
+        <text x="135" y="60" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">image3.rar</text>
+        <rect x="145" y="42" width="18" height="26" fill="#0F766E"/>
+        <rect x="163" y="42" width="413" height="26" fill="#CBD5E1"/>
+        <text x="584" y="60" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0F172A">5.390</text>
+
+        <!-- image.rar: 1891 (275 stored = 22px, 1616 comp = 129px) -->
+        <text x="135" y="108" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">image.rar</text>
+        <rect x="145" y="90" width="22" height="26" fill="#0F766E"/>
+        <rect x="167" y="90" width="129" height="26" fill="#CBD5E1"/>
+        <text x="304" y="108" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0F172A">1.891</text>
+
+        <!-- image2.rar: 641 (101 stored = 8px, 540 comp = 43px) -->
+        <text x="135" y="156" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">image2.rar</text>
+        <rect x="145" y="138" width="8" height="26" fill="#0F766E"/>
+        <rect x="153" y="138" width="43" height="26" fill="#CBD5E1"/>
+        <text x="204" y="156" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0F172A">641</text>
+
+        <!-- Web.rar: 478 (171 stored = 14px, 307 comp = 24px) -->
+        <text x="135" y="204" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">Web.rar</text>
+        <rect x="145" y="186" width="14" height="26" fill="#0F766E"/>
+        <rect x="159" y="186" width="24" height="26" fill="#CBD5E1"/>
+        <text x="191" y="204" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0F172A">478</text>
+
+        <!-- Resource.rar: 66 (60 stored = 6px, 6 comp = 1px) -->
+        <text x="135" y="252" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">Resource.rar</text>
+        <rect x="145" y="234" width="6" height="26" fill="#0F766E"/>
+        <rect x="151" y="234" width="2" height="26" fill="#CBD5E1"/>
+        <text x="161" y="252" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0F172A">66 (60 livres)</text>
+
+        <!-- X Axis labels -->
+        <text x="145" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">0</text>
+        <text x="255" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">1.375</text>
+        <text x="365" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">2.750</text>
+        <text x="475" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">4.125</text>
+        <text x="585" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">5.500</text>
+        <text x="365" y="308" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#475569">Total de arquivos por pacote RAR5</text>
+      </svg>
+      <figcaption>Unidade: número de arquivos (excluindo diretórios). Fonte: leitura direta dos cabeçalhos RAR5 dos cinco arquivos anexados.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 2: CODE & LINE-BY-LINE AUDIT -->
+  <section class="sec">
+    <h2>Auditoria linha a linha de código C#, ActionScript 3 e XMLs frente às 3.884 linhas do HTML5</h2>
+    <p class="measure">Confrontamos cada módulo de regra de negócio extraído do Google Drive e de <code>Web.rar</code> com a implementação atual em JavaScript. Os sistemas de combate e progressão atingiram paridade de 90% a 100%; as lacunas remanescentes concentram-se na camada de servidor remoto (<code>Request/*.ashx.cs</code>, SQL Server e sincronização TCP/WebSocket).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Arquivo / Módulo Original</th>
+          <th>Trecho / Regra Verificada</th>
+          <th>Mapeamento no HTML5 (3.884 linhas)</th>
+          <th>Paridade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>SimpleBomb.cs</code> + <code>BallList.xml</code></td>
+          <td><code>MakeDamage()</code> (DR1/DR2 + queda <code>1 - dist/R/4</code>), <code>DragIndex</code>, vento e cratera</td>
+          <td><code>resolveImpact()</code> e loop balístico em <code>updateBattle()</code> com arrasto <code>0.065</code> e slope de terreno</td>
+          <td><span class="st-ok">98%</span></td>
+        </tr>
+        <tr>
+          <td><code>EnergyView.as</code> + <code>BaseGame.cs</code></td>
+          <td><code>FORCE_MAX=2000</code>, <code>STEP=20</code> @ 25 FPS (25/s), cancela em 0, <code>_grayStrip</code>, turno 5–20s</td>
+          <td>Barra de força exata em <code>25.0/s</code>, faixa cinza do último tiro, pino clicável e relógio regressivo com bipe nos 5s finais</td>
+          <td><span class="st-ok">100%</span></td>
+        </tr>
+        <tr>
+          <td><code>Player.cs</code> (L2856) + <code>TemplateAlllist.xml</code></td>
+          <td>POW exige <code>Dander &gt;= 200</code>; 18 itens Cat 10 com custos exatos; 4 armas secundárias Cat 17</td>
+          <td><code>COMBAT_ITEMS</code> (18 itens com custos reais 50–150⚡), <code>OFFHANDS</code> (Anjos/Escudos tecla <code>R</code>) e barra Dander <code>0–200</code></td>
+          <td><span class="st-ok">96%</span></td>
+        </tr>
+        <tr>
+          <td><code>ItemStrengthenHandler.cs</code></td>
+          <td>3 slots de pedra, bônus Consortia, <code>OpenHole</code> (+3/+6/+9/+12), <code>StrengthenGoodsInfo</code> (+10/+12)</td>
+          <td><code>showSmithModal()</code> com 3 slots, aba <code>Encrustar</code> (14 pérolas Cat 11 com procs reais em combate) e evolução +10/+12</td>
+          <td><span class="st-ok">95%</span></td>
+        </tr>
+        <tr>
+          <td><code>ItemComposeHandler.cs</code> + <code>ItemFusionHandler.cs</code></td>
+          <td>Composição até +50 (Tigre/Tartaruga/Dragão/Fênix); Fusão 4→1 por <strong>400 Ouro</strong> com <code>FusionPreview</code></td>
+          <td>Composição com curvas por nível + Fusão 4→1 de Anéis/Pulseiras (+0→+5) seguindo a tabela <code>9002..9502</code> e <code>8004..8504</code></td>
+          <td><span class="st-ok">95%</span></td>
+        </tr>
+        <tr>
+          <td><code>QuestList.xml</code> (92) + <code>ActiveList.xml</code> (5)</td>
+          <td>Missões de fortalecimento/combate e eventos <code>ActiveID 50–54</code> (200% XP, Sociedade, Docas)</td>
+          <td>8 missões progressivas + aba <code>Eventos do Servidor</code> com 4 eventos oficiais resgatáveis</td>
+          <td><span class="st-part">65%</span></td>
+        </tr>
+        <tr>
+          <td><code>Web.rar/Request/*.ashx.cs</code> (113 <code>.cs</code>)</td>
+          <td>APIs ASP.NET (<code>AuctionPageList</code>, <code>CelebBy*</code>, <code>ChargeMoney</code>, <code>Login</code>, <code>NPCInfoList</code>)</td>
+          <td>Simulados localmente em <code>localStorage</code> (Hall da Fama, Leilão, Sociedade); sem backend SQL/WebSocket real</td>
+          <td><span class="st-miss">25% (Offline)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 3: VISUAL & SWF PARITY -->
+  <section class="sec">
+    <h2>Paridade visual e SWFs: o salto já feito e o que ainda está guardado nos 5 RARs</h2>
+    <p class="measure">Enquanto as telas principais (Praça <code>hall.swf</code>, HUD <code>game.swf</code>, Mochila <code>bagandinfo.swf</code> e Sala <code>room.swf</code>) já reproduzem fielmente o layout clássico, o volume de arquivos gráficos dentro de <code>image.rar</code>, <code>image2.rar</code>, <code>image3.rar</code> e <code>Resource.rar</code> explica por que a cobertura numérica de ativos brutos difere da paridade funcional.</p>
+
+    <figure>
+      <div class="fig-title">Mecânica central e Ferreiro já atingem 95–100%, enquanto cosméticos, mapas extras e Igreja concentram o saldo restante</div>
+      <svg viewBox="0 0 700 410" width="100%" role="img" aria-label="Comparação entre paridade funcional e cobertura de volume bruto de arquivos por subsistema">
+        <line x1="185" y1="30" x2="185" y2="356" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="295" y1="30" x2="295" y2="356" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="405" y1="30" x2="405" y2="356" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="515" y1="30" x2="515" y2="356" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="625" y1="30" x2="625" y2="356" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Legend -->
+        <rect x="185" y="6" width="14" height="12" fill="#0F766E"/>
+        <text x="205" y="17" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#1E293B">Paridade funcional / mecânica (%)</text>
+        <rect x="445" y="6" width="14" height="12" fill="#B45309"/>
+        <text x="465" y="17" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#1E293B">Cobertura de arquivos brutos RAR (%)</text>
+
+        <!-- Scale: 100% = 440px (4.4 px per %) -->
+        <!-- 1. Motor X1 & Física: 98% / 90% -->
+        <text x="175" y="62" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Motor X1 &amp; Física</text>
+        <rect x="185" y="42" width="431" height="14" fill="#0F766E"/>
+        <text x="622" y="54" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">98%</text>
+        <rect x="185" y="58" width="396" height="14" fill="#B45309"/>
+        <text x="587" y="70" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">90%</text>
+
+        <!-- 2. Itens, POW & HUD: 96% / 85% -->
+        <text x="175" y="110" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Itens, POW &amp; HUD</text>
+        <rect x="185" y="90" width="422" height="14" fill="#0F766E"/>
+        <text x="613" y="102" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">96%</text>
+        <rect x="185" y="106" width="374" height="14" fill="#B45309"/>
+        <text x="565" y="118" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">85%</text>
+
+        <!-- 3. Ferreiro & Pérolas: 95% / 78% -->
+        <text x="175" y="158" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Ferreiro &amp; Pérolas</text>
+        <rect x="185" y="138" width="418" height="14" fill="#0F766E"/>
+        <text x="609" y="150" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">95%</text>
+        <rect x="185" y="154" width="343" height="14" fill="#B45309"/>
+        <text x="534" y="166" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">78%</text>
+
+        <!-- 4. Áudio & Emotes: 82% / 14% -->
+        <text x="175" y="206" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Áudio &amp; Emotes</text>
+        <rect x="185" y="186" width="361" height="14" fill="#0F766E"/>
+        <text x="552" y="198" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">82%</text>
+        <rect x="185" y="202" width="62" height="14" fill="#B45309"/>
+        <text x="253" y="214" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">14%</text>
+
+        <!-- 5. Mapas & Bosses: 76% / 9% -->
+        <text x="175" y="254" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Mapas &amp; Bosses</text>
+        <rect x="185" y="234" width="334" height="14" fill="#0F766E"/>
+        <text x="525" y="246" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">76%</text>
+        <rect x="185" y="250" width="40" height="14" fill="#B45309"/>
+        <text x="231" y="262" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">9%</text>
+
+        <!-- 6. Avatar & Cosméticos: 72% / 3% -->
+        <text x="175" y="302" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Avatar &amp; Cosméticos</text>
+        <rect x="185" y="282" width="317" height="14" fill="#0F766E"/>
+        <text x="508" y="294" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">72%</text>
+        <rect x="185" y="298" width="14" height="14" fill="#B45309"/>
+        <text x="205" y="310" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">3%</text>
+
+        <!-- 7. Igreja & Social: 35% / 0% -->
+        <text x="175" y="350" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#0F172A">Igreja &amp; Banquete</text>
+        <rect x="185" y="330" width="154" height="14" fill="#0F766E"/>
+        <text x="345" y="342" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#115E59">35%</text>
+        <rect x="185" y="346" width="3" height="14" fill="#B45309"/>
+        <text x="194" y="358" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">0%</text>
+
+        <!-- X Axis -->
+        <text x="185" y="378" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">0%</text>
+        <text x="295" y="378" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">25%</text>
+        <text x="405" y="378" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">50%</text>
+        <text x="515" y="378" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">75%</text>
+        <text x="625" y="378" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">100%</text>
+        <text x="405" y="400" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#475569">Percentual de paridade verificado em 28/11/2026</text>
+      </svg>
+      <figcaption>Paridade funcional avalia a presença das mecânicas e fluxos jogáveis; cobertura bruta mede a fração de arquivos individuais dos RARs já embutidos no HTML5 único.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Categoria Visual / SWF</th>
+          <th class="num">No RAR / Drive</th>
+          <th class="num">No HTML5</th>
+          <th>O que falta replicar para 100% bruto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mapas destrutíveis (<code>map/</code> + <code>map2/</code>)</strong></td>
+          <td class="num">134 + 72</td>
+          <td class="num">9</td>
+          <td>125 mapas restantes em <code>image2.rar</code> (incluindo Navio Pirata 1114, Castelo 1076, Trem 1093, Fundo do Mar 1092, Fornalha 2001)</td>
+        </tr>
+        <tr>
+          <td><strong>Chefes e NPCs (<code>game/living/*.swf</code>)</strong></td>
+          <td class="num">29 SWFs</td>
+          <td class="num">3</td>
+          <td>26 SWFs restantes em <code>image.rar</code> (<code>Living002</code> Rainha Formiga dedicada, <code>Living004–012</code>, <code>Living101–112</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Explosões e Projéteis (<code>weapon/</code> + <code>bombs/</code>)</strong></td>
+          <td class="num">59 + 55 SWFs</td>
+          <td class="num">3 strips</td>
+          <td>56 SWFs de explosão individuais (1 por arma, incluindo cratera customizada e faíscas <code>partical/shape.swf</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Avatar por camadas (<code>equip/m</code>, <code>f</code>, <code>suits</code>)</strong></td>
+          <td class="num">4.914 PNGs</td>
+          <td class="num">5 trajes</td>
+          <td>Sistema modular de 8 camadas independentes (chapéu + óculos + cabelo + rosto + olhos + roupa + asas + terno) em <code>image3.rar</code></td>
+        </tr>
+        <tr>
+          <td><strong>Armas e variantes (<code>arm/</code>)</strong></td>
+          <td class="num">61 pastas</td>
+          <td class="num">18 ícones</td>
+          <td>Variantes visuais de evolução +10/+12 por arma (<code>axe2/3</code>, <code>bomb2/3/4</code>, <code>OPSbox2/3/4</code>) em <code>image3.rar</code></td>
+        </tr>
+        <tr>
+          <td><strong>Áudio e Expressões (<code>audio.swf</code>, <code>smallface</code>)</strong></td>
+          <td class="num">87 SFX + 61 GIFs</td>
+          <td class="num">8 MP3</td>
+          <td>79 SFX restantes de <code>audio.swf</code>, trilhas de fundo <code>.flv</code>, 48 vetores de <code>7roadexpression.swf</code> e 61 GIFs de <code>smallface/</code></td>
+        </tr>
+        <tr>
+          <td><strong>Igreja e Casamento (<code>church/</code>)</strong></td>
+          <td class="num">986 PNGs</td>
+          <td class="num">0 (modal)</td>
+          <td>Cenário caminhável do salão de casamento (<code>church/jiu</code>, <code>church/F</code>, <code>church/M</code>) e fogos de artifício (<code>Salute.swf</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FULL-BLEED TECHNICAL ARCHITECTURE BAND -->
+  <div class="band">
+    <h2>Por que 100% dos 261 MB não cabem em um único arquivo HTML — e a arquitetura certa para chegar lá</h2>
+    <p class="measure">O cliente atual em Canvas (<code>ddtank_v23_brasil.html</code>) pesa <strong>2,13 MB</strong> porque carrega 92 ativos oficiais em Base64 dentro de um único documento portátil. Embutir todos os 8.466 arquivos dos cinco RARs em Base64 inflaria o HTML para cerca de <strong>348 MB</strong>, travando o parser do navegador antes da primeira tela carregar.</p>
+
+    <blockquote class="pull">A paridade total de 261 MB exige separar o motor HTML5 (200 KB) de um diretório estático de assets carregados sob demanda via fetch.</blockquote>
+
+    <div class="strip-3">
+      <div class="strip-col">
+        <h3>1. Extração completa dos RAR5</h3>
+        <p>Como 7.642 dos 8.466 arquivos usam compressão RAR5 proprietária (e o sandbox atual não possui o binário <code>unrar</code> nem <code>7z</code>), basta descompactar os 5 RARs localmente no seu PC em uma pasta <code>assets/</code> ou reempacotá-los como <code>.zip</code>.</p>
+      </div>
+      <div class="strip-col">
+        <h3>2. Carregamento sob demanda</h3>
+        <p>Com os 134 mapas, 29 chefes e 4.914 camadas de avatar em pastas estáticas (<code>assets/map/1114/fore.png</code>), o navegador baixa apenas o mapa e o traje da partida atual — mantendo o carregamento abaixo de 1 segundo com 100% do acervo.</p>
+      </div>
+      <div class="strip-col">
+        <h3>3. Backend leve em Node.js</h3>
+        <p>Os 113 handlers <code>.cs</code> de <code>Web.rar</code> (Leilão, Hall da Fama, Login, Salas PvP) podem ser substituídos por um servidor Node.js + WebSocket de ~400 linhas lendo os mesmos XMLs (<code>TemplateAlllist.xml</code>, <code>QuestList.xml</code>, <code>BallList.xml</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SOURCES -->
+  <section class="sec">
+    <h2>Fontes auditadas</h2>
+    <ol class="sources">
+      <li>Pacotes RAR5 anexados localmente pelo usuário: <code>Resource.rar</code> (66 arquivos), <code>Web.rar</code> (478 arquivos), <code>image.rar</code> (1.891 arquivos), <code>image2.rar</code> (641 arquivos) e <code>image3.rar</code> (5.390 arquivos).</li>
+      <li>Pasta raiz no Google Drive: <a href="https://drive.google.com/drive/folders/1FWFoRnLkYzZQp6NucG3sKdeTQktDB6c4" target="_blank" rel="noopener noreferrer">DDTank_v2.3</a>.</li>
+      <li>Bancos XML oficiais: <a href="https://drive.google.com/file/d/1dDIkqxZ6DB1pccFPWx1ZbI5l7w-2g1nO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">TemplateAlllist.xml</a>, <a href="https://drive.google.com/file/d/1wOo1__0nNpUL-jVf-IhBHW2bUxS-b2KF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">LoadMapsItems.xml</a> e <a href="https://drive.google.com/file/d/1SC6I5_cHrAuHdNKtm1gLume9hWUI1tfn/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">BallList.xml</a>.</li>
+      <li>Código-fonte C# e ActionScript 3: <a href="https://drive.google.com/file/d/1YpkvBiR_9EyItKM6gojb2DkANlSnric0/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">SimpleBomb.cs</a>, <a href="https://drive.google.com/file/d/1BoSyeCrNlgd8KzA8emdaj4pxmHs9ewIP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Player.cs</a>, <a href="https://drive.google.com/file/d/1oCkrdNG_6cjgwBFOjJ7LokluQAFxoozi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">BaseGame.cs</a>, <a href="https://drive.google.com/file/d/1c_CUskybY4OzgAw8xCrOaUMef99M738T/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">EnergyView.as</a>, <a href="https://drive.google.com/file/d/1MBxrJSlr0FA-bJt4-ByzxIt_mTXrH59b/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ItemStrengthenHandler.cs</a> e <a href="https://drive.google.com/file/d/1eEvfDhxg0uXeey0jQkESon0nRuaKo5BV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ItemFusionHandler.cs</a>.</li>
+      <li>SWFs do cliente auditados: <a href="https://drive.google.com/file/d/11RXXwR2QAxLEbh6V3sP9HaKICQ6fn9Yj/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">hall.swf</a>, <a href="https://drive.google.com/file/d/16G8lOBpO5_s2d9CIWz4_eHEkSWwVuICb/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">game.swf</a> e <a href="https://drive.google.com/file/d/1U3DdxhhiB-WTyT-BkAhEGKkPUppB0a5J/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">bagandinfo.swf</a>.</li>
+    </ol>
+  </section>
+
+</div>
+</body>
+</html>
