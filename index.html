@@ -1,214 +1,352 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DDTank v2.3 Brasil — Edição Clássica Fiel</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/classic_v23_skin.css">
-  <link rel="stylesheet" href="css/replica_v23.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DDTank v2.3 Brasil — Edição Clássica Fiel</title>
+  <link rel="stylesheet" href="css/ddtank_v23.css">
 </head>
 <body>
-  <!-- TELA DE ENTRADA CLÁSSICA DDTANK v2.3 BRASIL -->
-  <div id="splash-screen">
-    <div class="splash-card">
-      <div class="splash-logo">🎯 DDTank v2.3 Brasil</div>
-      <div class="splash-sub">Edição Drive Parity • 15 Mapas Oficiais • Trilhas MP3 • 8 Trajes • 7 Bosses Animados</div>
-      <div style="display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0;">
-        <input id="splash-nick" value="AtiradorBR" maxlength="16" style="padding:8px 12px;border-radius:8px;background:#140a04;color:#fde047;border:2px solid #b45309;font-weight:900;width:180px;text-align:center;">
-      </div>
-      <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
-      <div style="font-size:11.5px;color:#d6c2a1;margin-bottom:14px;">Recursos carregados do repositório oficial • Pronto para jogar</div>
-      <button class="btn-primary" id="btn-enter-game" style="width:100%;padding:12px;font-size:15px;">⚔️ ENTRAR NA PRAÇA PRINCIPAL</button>
-    </div>
-  </div>
+  <div id="viewport-outer">
+    <!-- PALCO OFICIAL 1000x600 (PROPORÇÃO CLÁSSICA FLASH v2.3) -->
+    <div id="ddt-stage">
 
-<div id="app">
-  <!-- TOP STATUS BAR -->
-  <header id="top-bar">
-    <div class="top-left">
-      <div class="avatar-badge" id="btn-open-profile" title="Perfil e Atributos">⚔️</div>
-      <div class="player-meta">
-        <div class="player-name-row">
-          <span id="ui-nick">AtiradorBR</span>
-          <span class="lvl-pill" id="ui-lvl">Nv. 5</span>
-          <span class="fc-pill" id="ui-fc">FC 0</span>
+      <!-- =====================================================
+           TELA DE ENTRADA / LOGIN CLÁSSICO v2.3
+           ===================================================== -->
+      <section id="screen-splash" class="screen active">
+        <div class="splash-backdrop"></div>
+        <div class="splash-panel">
+          <div class="splash-emblem">
+            <span class="splash-ver">VERSÃO 2.3 BRASIL</span>
+            <h1>DDTANK</h1>
+            <p class="splash-sub">Motor HTML5 Canvas 60 FPS • Física Calibrada v2.3 • 120+ Mapas Oficiais</p>
+          </div>
+
+          <div class="splash-form">
+            <div class="splash-avatar-pick">
+              <button type="button" class="arrow-btn" id="splash-prev-av" title="Traje anterior">&#9664;</button>
+              <div class="splash-av-frame">
+                <img id="splash-av-img" src="assets/avatars/avatar_1.webp" alt="Personagem">
+              </div>
+              <button type="button" class="arrow-btn" id="splash-next-av" title="Próximo traje">&#9654;</button>
+            </div>
+            <div class="splash-inputs">
+              <label for="splash-nick">NOME DO PERSONAGEM</label>
+              <input id="splash-nick" type="text" value="AtiradorBR" maxlength="16" autocomplete="off">
+              <div class="splash-server-tag">Servidor 01 — Brasil Clássico (Física Oficial v2.3)</div>
+              <button type="button" id="btn-enter-plaza" class="ddt-btn-gold lg">ENTRAR NA PRAÇA</button>
+            </div>
+          </div>
+
+          <div class="splash-load-bar">
+            <div class="splash-load-fill" id="splash-load-fill"></div>
+            <span id="splash-load-text">Recursos oficiais verificados • Pronto para iniciar</span>
+          </div>
         </div>
-        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="ui-xp-fill" style="width:0%"></div></div>
-      </div>
-    </div>
-    <div class="currencies">
-      <div class="curr-chip curr-gold" title="Ouro">🪙 <span id="ui-gold">0</span></div>
-      <div class="curr-chip curr-cupom" title="Cupons">💎 <span id="ui-cupons">0</span></div>
-      <div class="curr-chip curr-medal" title="Medalhas">🏅 <span id="ui-medals">0</span></div>
-    </div>
-    <div class="top-actions">
-      <button class="ddt-sm-btn" id="btn-sound">🔊 Som</button>
-      <button class="ddt-sm-btn" id="btn-help">❓ Guia</button>
-    </div>
-  </header>
+      </section>
 
-  <main id="main-stage">
-    <!-- PRAÇA PRINCIPAL REAL (hall.swf) -->
-    <section id="plaza-view">
-      <div id="plaza-canvas-stage">
-        <!-- Equipped Weapon Mini Card -->
-        <div id="plaza-hero-card">
-          <img id="plaza-weapon-img" src="" alt="Arma">
-          <div style="font-size:10.5px;line-height:1.3;">
-            <div id="plaza-weapon-name" style="font-weight:900;font-size:11.5px;color:#fde047;">Arma</div>
-            <div id="plaza-weapon-stats" style="color:#fef3c7;">Dano: 0</div>
-            <div id="plaza-weapon-perk" style="color:#86efac;font-size:9.5px;">Pronto</div>
+      <!-- =====================================================
+           PRAÇA PRINCIPAL (hall.swf — plaza_bg.jpg + nuvens)
+           ===================================================== -->
+      <section id="screen-plaza" class="screen">
+        <div id="plaza-bg-layer"></div>
+        <div id="plaza-clouds-layer"></div>
+
+        <!-- Barra Superior do Jogador -->
+        <header id="plaza-top-bar">
+          <div class="player-plate" id="btn-top-profile" title="Abrir Perfil e Mochila">
+            <div class="player-plate-av">
+              <img id="top-av-img" src="" alt="Avatar">
+              <span class="lvl-badge" id="top-lvl">5</span>
+            </div>
+            <div class="player-plate-info">
+              <div class="player-plate-row">
+                <span class="nick" id="top-nick">AtiradorBR</span>
+                <span class="fc-badge">FC <b id="top-fc">0</b></span>
+              </div>
+              <div class="xp-track">
+                <div class="xp-fill" id="top-xp-fill"></div>
+                <span class="xp-text" id="top-xp-text">0 / 500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="currency-strip">
+            <div class="curr-box gold" title="Ouro">
+              <span class="curr-dot"></span><span class="curr-lbl">Ouro</span><b id="top-gold">0</b>
+            </div>
+            <div class="curr-box cupons" title="Cupons">
+              <span class="curr-dot"></span><span class="curr-lbl">Cupons</span><b id="top-cupons">0</b>
+            </div>
+            <div class="curr-box medals" title="Medalhas">
+              <span class="curr-dot"></span><span class="curr-lbl">Medalhas</span><b id="top-medals">0</b>
+            </div>
+          </div>
+
+          <div class="top-controls">
+            <button type="button" class="ddt-btn-mini" id="btn-toggle-sound">Som: ON</button>
+            <button type="button" class="ddt-btn-mini" id="btn-open-guide">Fórmulas</button>
+            <button type="button" class="ddt-btn-mini" id="btn-fullscreen" title="Tela Cheia">Tela Cheia</button>
+          </div>
+        </header>
+
+        <!-- Card Compacto da Arma Equipada -->
+        <div id="plaza-weapon-card" title="Clique para abrir a Mochila">
+          <div class="pw-icon-wrap">
+            <img id="pw-img" src="" alt="Arma">
+            <span class="pw-plus" id="pw-plus">+0</span>
+          </div>
+          <div class="pw-meta">
+            <div class="pw-name" id="pw-name">Arma</div>
+            <div class="pw-sub" id="pw-stats">Dano 0 • Ângulo 15°–50°</div>
           </div>
         </div>
 
-        <!-- ALL 10 AUTHENTIC BUILDINGS ALIGNED TO hall.swf -->
-        <button class="bldg-pin" style="left:48%; top:42%;" data-open="arena">
-          <span class="bldg-sign sign-red">⚔️ Salão de Jogos</span>
-        </button>
-        <button class="bldg-pin" style="left:58%; top:80%;" data-open="shop">
-          <span class="bldg-sign sign-purple">🛒 Shopping</span>
-        </button>
-        <button class="bldg-pin" style="left:87%; top:81%;" data-open="expedition">
-          <span class="bldg-sign sign-blue">⚓ Expedição (Docas)</span>
-        </button>
-        <button class="bldg-pin" style="left:47%; top:14%;" data-open="smith">
-          <span class="bldg-sign">🔨 Ferreiro</span>
-        </button>
-        <button class="bldg-pin" style="left:70%; top:52%;" data-open="auction">
-          <span class="bldg-sign">⚖️ Leilão</span>
-        </button>
-        <button class="bldg-pin" style="left:87%; top:43%;" data-open="lab">
-          <span class="bldg-sign sign-green">📐 Laboratório</span>
-        </button>
-        <button class="bldg-pin" style="left:64%; top:12%;" data-open="guild">
-          <span class="bldg-sign">🏰 Sociedade</span>
-        </button>
-        <button class="bldg-pin" style="left:77%; top:21%;" data-open="spa">
-          <span class="bldg-sign">♨️ Fontes Termais</span>
-        </button>
-        <button class="bldg-pin" style="left:27%; top:55%;" data-open="church">
-          <span class="bldg-sign">⛪ Igreja</span>
-        </button>
-        <button class="bldg-pin" style="left:13%; top:20%;" data-open="fame">
-          <span class="bldg-sign">🏆 Hall da Fama</span>
-        </button>
+        <!-- 10 Prédios Clicáveis Alinhados ao hall.swf -->
+        <div id="plaza-buildings">
+          <button type="button" class="hall-hotspot hs-arena" style="left:48%;top:43%;" data-modal="arena">
+            <span class="hall-plate plate-red">Salão de Jogos</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-expedition" style="left:87%;top:80%;" data-modal="expedition">
+            <span class="hall-plate plate-blue">Expedição (Docas)</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-smith" style="left:47%;top:15%;" data-modal="smith">
+            <span class="hall-plate plate-amber">Ferreiro</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-shop" style="left:58%;top:79%;" data-modal="shop">
+            <span class="hall-plate plate-purple">Shopping</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-lab" style="left:87%;top:43%;" data-modal="lab">
+            <span class="hall-plate plate-green">Laboratório</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-auction" style="left:70%;top:53%;" data-modal="auction">
+            <span class="hall-plate">Leilão</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-guild" style="left:64%;top:13%;" data-modal="guild">
+            <span class="hall-plate">Sociedade</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-spa" style="left:78%;top:23%;" data-modal="spa">
+            <span class="hall-plate">Fontes Termais</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-church" style="left:27%;top:55%;" data-modal="church">
+            <span class="hall-plate">Igreja</span>
+          </button>
+          <button type="button" class="hall-hotspot hs-fame" style="left:13%;top:22%;" data-modal="fame">
+            <span class="hall-plate">Hall da Fama</span>
+          </button>
+        </div>
 
-        <!-- World Chat (bottom-left) -->
-        <div id="plaza-chat">
-          <div style="font-weight:900;color:#fde047;font-size:10px;border-bottom:1px solid #6b3c17;padding-bottom:2px;margin-bottom:3px;">💬 Chat do Servidor (v2.3 Brasil)</div>
+        <!-- Chat Clássico (Inferior Esquerdo) -->
+        <div id="plaza-chat-box">
+          <div class="chat-header">
+            <span>Chat do Servidor • v2.3 Brasil</span>
+            <span class="chat-channel">Geral</span>
+          </div>
           <div id="plaza-chat-log"></div>
+          <form id="plaza-chat-form" autocomplete="off">
+            <input id="plaza-chat-input" type="text" maxlength="110" placeholder="Digite aqui ou use /ajuda ...">
+            <button type="submit">Enviar</button>
+          </form>
         </div>
 
-        <!-- Classic Bottom-Right DDTank Toolbar -->
-        <nav id="plaza-dock">
-          <button class="dock-btn" data-open="bag"><span class="ico">🎒</span>Mochila</button>
-          <button class="dock-btn" data-open="quests"><span class="ico">📜</span>Missões</button>
-          <button class="dock-btn" data-open="smith"><span class="ico">🔨</span>Ferreiro</button>
-          <button class="dock-btn" data-open="shop"><span class="ico">🛒</span>Shopping</button>
-          <button class="dock-btn" data-open="profile"><span class="ico">👤</span>Perfil</button>
+        <!-- Barra Inferior Clássica (Inferior Direito) -->
+        <nav id="plaza-toolbar">
+          <button type="button" class="tb-btn" data-modal="bag"><span>Mochila</span></button>
+          <button type="button" class="tb-btn" data-modal="quests"><span>Missões</span></button>
+          <button type="button" class="tb-btn" data-modal="smith"><span>Ferreiro</span></button>
+          <button type="button" class="tb-btn" data-modal="shop"><span>Shopping</span></button>
+          <button type="button" class="tb-btn accent" data-modal="arena"><span>Batalhar</span></button>
         </nav>
-      </div>
-    </section>
+      </section>
 
-    <!-- BATTLE VIEW -->
-    <section id="battle-view">
-      <div id="battle-top-hud">
-        <div style="display:flex;align-items:center;gap:6px;"><span class="turn-timer-clock" id="hud-timer" title="Tempo restante do turno">10</span><div class="turn-banner" id="hud-turn-info">Turno 1 • Sua Vez</div></div>
-        <div class="wind-box" title="Vento Dinâmico (-5.0 a +5.0)">
-          <span id="hud-wind-arrow">➡</span>
-          <span>VENTO</span>
-          <span class="wind-val" id="hud-wind-val">0.0</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span id="hud-stage-label" style="font-size:11px;color:#fde68a;font-weight:800;">Arena</span>
-          <button class="ddt-sm-btn" id="btn-pass-turn" title="Pular Turno (P)">⏭ Pular</button>
-          <button class="ddt-sm-btn" id="btn-exit-battle" style="background:var(--ddt-red);border-color:#fecaca;">🏳 Sair</button>
-        </div>
-      </div>
+      <!-- =====================================================
+           TELA DE BATALHA CLÁSSICA (1000x600 • CANVAS 60 FPS)
+           ===================================================== -->
+      <section id="screen-battle" class="screen">
+        <!-- Canvas Principal 1000x600 -->
+        <canvas id="battle-canvas" width="1000" height="600"></canvas>
 
-      <div id="canvas-wrap">
-        <canvas id="battle-canvas"></canvas>
-      <div id="battle-emote-float"><img id="battle-emote-img" src="" alt="Emote"></div>
-      <div id="mobile-pad" aria-label="Controles móveis">
-        <button id="mp-left" title="Andar Esquerda">◀</button>
-        <button id="mp-right" title="Andar Direita">▶</button>
-        <button id="mp-up" title="Subir Ângulo">▲</button>
-        <button id="mp-down" title="Descer Ângulo">▼</button>
-      </div>
-      <div id="emote-picker"></div>
-        <div id="vs-overlay"><div class="vs-cards" id="vs-cards"></div><div class="vs-title">⚡ X1 BATALHA! ⚡</div></div>
-        <div id="pow-cutin">
-          <img id="pow-cutin-img" src="" alt="">
-          <span id="pow-cutin-text">ESPECIAL POW!</span>
+        <!-- Barra Superior de Vento (Centro Topo) -->
+        <div id="battle-wind-widget">
+          <div class="wind-prev" id="hud-wind-prev" title="Vento do turno anterior">Ant: 0.0</div>
+          <div class="wind-main">
+            <span class="wind-dir" id="hud-wind-dir">&rarr;</span>
+            <span class="wind-value" id="hud-wind-val">0.0</span>
+          </div>
+          <div class="wind-lbl">VENTO</div>
         </div>
-      </div>
 
-      <div id="battle-hud">
-        <div class="items-bar" id="combat-items-bar"></div>
-        <div class="controls-row">
-          <div class="compass-wrap">
-            <canvas id="compass-canvas" width="52" height="52"></canvas>
-            <div style="display:flex;flex-direction:column;gap:3px;">
-              <div style="display:flex;align-items:center;gap:3px;">
-                <button class="mini-ctrl" id="btn-move-left" title="Mover Esquerda (←)">◀</button>
-                <button class="mini-ctrl" id="btn-move-right" title="Mover Direita (→)">▶</button>
-                <button class="mini-ctrl" id="btn-ang-down" title="Baixar Ângulo (↓)">−</button>
-                <span class="angle-num" id="hud-angle">35°</span>
-                <button class="mini-ctrl" id="btn-ang-up" title="Subir Ângulo (↑)">+</button>
-              </div>
-              <div style="font-size:9.5px;color:#cbd5e1;" id="hud-angle-range">Limite: 15°–50°</div>
+        <!-- Relógio e Indicador de Turno (Topo Esquerdo) -->
+        <div id="battle-turn-widget">
+          <div class="turn-clock" id="hud-clock">15</div>
+          <div class="turn-meta">
+            <div class="turn-who" id="hud-turn-who">SUA VEZ</div>
+            <div class="turn-sub" id="hud-stage-name">Arena Clássica</div>
+          </div>
+        </div>
+
+        <!-- Minimapa Interativo (Topo Direito — 1 Caixa Branca = 1 Tela / 10 Distâncias) -->
+        <div id="battle-minimap-wrap" title="Arraste para mover a câmera • A caixa branca mede exatamente 1 tela (10 distâncias)">
+          <canvas id="minimap-canvas" width="196" height="92"></canvas>
+          <div class="minimap-bar">
+            <span id="hud-dist-readout">Câmera Livre</span>
+            <div class="minimap-btns">
+              <button type="button" id="btn-center-cam" title="Centralizar no jogador ativo (C)">Centrar</button>
+              <button type="button" id="btn-battle-pass" title="Pular turno e economizar Delay (P)">Pular (P)</button>
+              <button type="button" id="btn-battle-exit" class="danger" title="Sair da partida">Sair</button>
             </div>
           </div>
+        </div>
 
-          <div class="power-section">
-            <div class="power-bar-outer" id="power-bar-ruler" title="Clique na régua para marcar sua força alvo (como no DDTank original!)">
-              <div class="power-gray-strip" id="hud-gray-strip"></div>
-              <div class="power-bar-fill" id="hud-power-fill"></div>
-              <div class="power-last-mark" id="hud-last-mark" title="Memória do último tiro"></div>
-              <div class="power-target-pin" id="hud-target-pin" title="Alvo marcado na régua"></div>
-              <div class="power-ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            </div>
-            <div class="power-label-row">
-              <span>Força: <b id="hud-power-num" style="color:#fff;">0</b> | Último: <b id="hud-last-num" style="color:#fb7185;">—</b></span>
-              <div class="meter-mini">
-                <span>⚡Energia</span>
-                <div class="stamina-bar-bg"><div class="stamina-fill" id="hud-stamina-fill" style="width:100%"></div></div>
-                <span>🔥Fúria</span>
-                <div class="stamina-bar-bg"><div class="rage-fill" id="hud-rage-fill" style="width:0%"></div></div>
-              </div>
+        <!-- Barra Lateral Direita: Ordem de Turnos (Sistema Real de Delay) -->
+        <aside id="battle-delay-list" title="Ordem de Turnos por Delay (menor delay joga primeiro)">
+          <div class="delay-title">DELAY</div>
+          <div id="delay-rows"></div>
+        </aside>
+
+        <!-- Painel Auxiliar do Laboratório (visível apenas no modo Treino) -->
+        <div id="lab-helper-box" class="hidden">
+          <div class="lab-h-title">LABORATÓRIO DE FÍSICA v2.3</div>
+          <div id="lab-h-body"></div>
+          <div class="lab-h-actions">
+            <button type="button" id="btn-lab-wind0">Vento 0.0</button>
+            <button type="button" id="btn-lab-windrand">Novo Vento</button>
+            <button type="button" id="btn-lab-reset">Resetar Alvo</button>
+          </div>
+        </div>
+
+        <!-- Cut-in de POW (Usa pow_bg.jpg oficial) -->
+        <div id="pow-overlay" class="hidden">
+          <div class="pow-banner">
+            <img id="pow-av-img" src="" alt="POW">
+            <div class="pow-texts">
+              <span class="pow-kicker">ESPECIAL POW</span>
+              <span class="pow-title" id="pow-title-text">FÚRIA MÁXIMA!</span>
             </div>
           </div>
+        </div>
 
-          <button id="fire-btn" title="Segure ESPAÇO ou pressione aqui para carregar e soltar">🎯 ATIRAR</button>
+        <!-- VS Intro / Resultado -->
+        <div id="battle-banner-overlay" class="hidden">
+          <div class="battle-banner-card" id="battle-banner-card"></div>
+        </div>
+
+        <!-- Seletor de Emotes (61 GIFs oficiais) -->
+        <div id="battle-emote-panel" class="hidden">
+          <div class="ep-head">
+            <span>Expressões Clássicas</span>
+            <button type="button" id="btn-close-emotes">&times;</button>
+          </div>
+          <div id="battle-emote-grid"></div>
+        </div>
+
+        <!-- HUD INFERIOR CLÁSSICO v2.3 (Sobre battle_hud_bar.png) -->
+        <footer id="battle-hud-console">
+          <!-- Fila de Itens de Combate + Ferramentas + POW -->
+          <div class="hud-items-row">
+            <div class="hud-items-group" id="hud-combat-slots"></div>
+            <div class="hud-items-sep"></div>
+            <div class="hud-items-group" id="hud-tool-slots"></div>
+            <div class="hud-items-sep"></div>
+            <button type="button" id="btn-hud-pow" class="hud-pow-btn" title="Especial POW (Tecla B) — requer 100% Fúria">
+              <img id="hud-pow-icon" src="" alt="POW">
+              <span class="slot-key">B</span>
+              <span class="pow-pct" id="hud-pow-pct">0%</span>
+            </button>
+            <button type="button" id="btn-hud-emotes" class="hud-emote-btn" title="Expressões / Emotes (Tecla T)">
+              <img src="assets/full_pack/smallface/1.gif" alt="Emote">
+              <span class="slot-key">T</span>
+            </button>
+          </div>
+
+          <!-- Controle Inferior: Bússola + Régua de Força 0-100 + Energia/Fúria + Botão Atirar -->
+          <div class="hud-bottom-row">
+            <!-- Bússola Oficial -->
+            <div class="hud-compass-box">
+              <canvas id="compass-canvas" width="76" height="76"></canvas>
+              <div class="compass-ctrls">
+                <div class="angle-readout" id="hud-angle-val">35°</div>
+                <div class="angle-sub" id="hud-angle-range">15°–50°</div>
+                <div class="compass-btns">
+                  <button type="button" id="btn-move-l" title="Andar Esquerda (←)">&larr;</button>
+                  <button type="button" id="btn-move-r" title="Andar Direita (→)">&rarr;</button>
+                  <button type="button" id="btn-ang-dn" title="Diminuir Ângulo (↓)">-</button>
+                  <button type="button" id="btn-ang-up" title="Aumentar Ângulo (↑)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Régua de Força 0..100 + Energia 240 + Fúria 100 -->
+            <div class="hud-power-box">
+              <div class="hud-meters-top">
+                <div class="meter-wrap">
+                  <span class="meter-lbl">ENERGIA</span>
+                  <div class="meter-bar energy-bar">
+                    <div class="meter-fill" id="hud-energy-fill"></div>
+                    <span class="meter-val" id="hud-energy-val">240 / 240</span>
+                  </div>
+                </div>
+                <div class="meter-wrap">
+                  <span class="meter-lbl">FÚRIA</span>
+                  <div class="meter-bar rage-bar">
+                    <div class="meter-fill" id="hud-rage-fill"></div>
+                    <span class="meter-val" id="hud-rage-val">0 / 100</span>
+                  </div>
+                </div>
+                <div class="active-buffs" id="hud-active-buffs"></div>
+              </div>
+
+              <!-- Régua de Força Clássica (10 blocos = 0 a 100) -->
+              <div class="power-ruler-outer" id="power-ruler" title="Clique na régua para marcar sua força alvo • Segure ESPAÇO para atirar">
+                <div class="power-fill" id="hud-power-fill"></div>
+                <div class="power-last-mark" id="hud-last-mark" title="Força do último tiro"></div>
+                <div class="power-pin-mark" id="hud-pin-mark" title="Alvo marcado"></div>
+                <div class="power-scale-ticks">
+                  <span>10</span><span>20</span><span>30</span><span>40</span><span>50</span>
+                  <span>60</span><span>70</span><span>80</span><span>90</span><span>100</span>
+                </div>
+              </div>
+
+              <div class="power-foot">
+                <span>Força: <b id="hud-power-num">0</b></span>
+                <span>Último Tiro: <b id="hud-last-num">—</b></span>
+                <span>Alvo Marcado: <b id="hud-pin-num">—</b></span>
+                <span class="key-hint">Espaço: Atirar • ←→: Andar • ↑↓: Ângulo</span>
+              </div>
+            </div>
+
+            <!-- Botão Atirar -->
+            <button type="button" id="btn-hud-fire" class="hud-fire-btn" title="Segure ESPAÇO ou pressione aqui">
+              <span class="fire-main">ATIRAR</span>
+              <span class="fire-sub">ESPAÇO</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           JANELA MODAL UNIFICADA (Salão, Ferreiro, Mochila, Shop...)
+           ===================================================== -->
+      <div id="modal-overlay" class="hidden">
+        <div id="modal-frame">
+          <div class="modal-head">
+            <h2 id="modal-title">Painel</h2>
+            <div class="modal-tabs" id="modal-tabs"></div>
+            <button type="button" id="modal-close" title="Fechar (ESC)">&times;</button>
+          </div>
+          <div id="modal-content"></div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- MODAL -->
-  <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal-window">
-      <div class="modal-header">
-        <h2 id="modal-title">Janela</h2>
-        <button class="modal-close" id="modal-close">✕</button>
-      </div>
-      <div class="modal-tabs" id="modal-tabs" style="display:none;"></div>
-      <div class="modal-body" id="modal-body"></div>
+      <!-- Notificações / Toasts -->
+      <div id="toast-layer"></div>
     </div>
   </div>
 
-  <div id="toast-stack"></div>
-</div>
-
-
-
-<script src="js/assets_manifest.js"></script>
-<script src="js/modular_avatar_v23.js"></script>
-  <script src="js/game.js"></script>
-<script src="js/catalog_loader.js"></script>
-<script src="js/full_pack_activator.js"></script>
-<script src="js/classic_lobby_v23.js"></script>
-  <script src="js/replica_screens_v23.js"></script>
+  <!-- Manifesto Oficial de Assets do Repositório (mantido 100% intacto) -->
+  <script src="js/assets_manifest.js"></script>
+  <!-- Motor Modular Limpo v2.3 (ES Modules — 0 conflitos, 100% GitHub Pages) -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
